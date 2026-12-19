@@ -16,7 +16,7 @@
 }
 
 :root {
-  /* Light theme ("the receipts" — warm archival paper + highlighter mark) */
+  /* Light theme ("the receipts" — warm archival paper + yellow highlighter mark) */
   --bg: #faf9f5;
   --surface: #ffffff;
   --surface-alt: #f3f1eb;
@@ -29,6 +29,7 @@
   --accent-soft: rgba(0, 73, 144, 0.08);
   --mark: #ffe066;
   --mark-strong: #ffd43b;
+  --mark-glow: #ffd43b;
   --verified-bg: rgba(20, 122, 68, 0.1);
   --verified-ink: #0f6838;
   --stated-bg: rgba(0, 73, 144, 0.09);
@@ -44,28 +45,29 @@
 }
 
 [data-theme='dark'] {
-  /* Dark theme — warm obsidian archival paper + amber highlighter */
-  --bg: #11100e;
-  --surface: #181714;
-  --surface-alt: #211f1b;
-  --ink: #f2efe9;
-  --ink-soft: #cfcac0;
-  --muted: #9a948a;
-  --rule: #2e2c27;
-  --rule-strong: #d8d2c7;
-  --accent: #82b1ff;
-  --accent-soft: rgba(130, 177, 255, 0.12);
-  --mark: rgba(230, 188, 69, 0.24);
-  --mark-strong: #e6bc45;
-  --verified-bg: rgba(52, 211, 153, 0.14);
-  --verified-ink: #6ee7b7;
-  --stated-bg: rgba(130, 177, 255, 0.14);
-  --stated-ink: #93c5fd;
-  --caveat-bg: rgba(245, 176, 65, 0.11);
-  --caveat-ink: #f5c26b;
-  --shadow-drawer: -16px 0 56px rgba(0, 0, 0, 0.65);
-  --backdrop: rgba(8, 7, 6, 0.72);
-  --header-bg: rgba(17, 16, 14, 0.86);
+  /* Dark theme — Claude Code terminal CLI charcoal + coral terracotta */
+  --bg: #141413;
+  --surface: #1c1c1a;
+  --surface-alt: #252421;
+  --ink: #f3f1ec;
+  --ink-soft: #cfcbc2;
+  --muted: #98938a;
+  --rule: #33322e;
+  --rule-strong: #e8e4dc;
+  --accent: #d97757;
+  --accent-soft: rgba(217, 119, 87, 0.14);
+  --mark: rgba(217, 119, 87, 0.22);
+  --mark-strong: #d97757;
+  --mark-glow: #eba084;
+  --verified-bg: rgba(114, 184, 140, 0.14);
+  --verified-ink: #72b88c;
+  --stated-bg: rgba(138, 180, 201, 0.14);
+  --stated-ink: #8ab4c9;
+  --caveat-bg: rgba(229, 181, 103, 0.12);
+  --caveat-ink: #e5b567;
+  --shadow-drawer: -16px 0 56px rgba(0, 0, 0, 0.68);
+  --backdrop: rgba(8, 8, 7, 0.74);
+  --header-bg: rgba(20, 20, 19, 0.88);
 }
 
 *,
@@ -118,13 +120,20 @@ body::before {
 }
 
 [data-theme='dark'] .mark {
-  box-shadow: inset 0 -1.5px 0 rgba(230, 188, 69, 0.72);
+  box-shadow: inset 0 -1.5px 0 rgba(217, 119, 87, 0.78);
+}
+
+[data-theme='dark'] .brand-dot {
+  border: none;
+  transform: none;
+  background: var(--mark-strong);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 [data-theme='dark'] .btn-primary:hover {
   background: var(--mark-strong);
   border-color: var(--mark-strong);
-  color: #11100e;
+  color: #141413;
 }
 
 [data-theme='dark'] .mini-tab.active {
@@ -133,11 +142,11 @@ body::before {
 }
 
 [data-theme='dark'] .caveat-box {
-  border-color: rgba(245, 176, 65, 0.25);
+  border-color: rgba(229, 181, 103, 0.26);
 }
 
 [data-theme='dark'] body::before {
-  opacity: 0.14;
+  opacity: 0.16;
 }
 
 .container {
@@ -285,8 +294,8 @@ body::before {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+  background: var(--verified-ink);
+  box-shadow: 0 0 0 3px var(--verified-bg);
 }
 
 .hero-title {
@@ -1508,8 +1517,8 @@ body::before {
 }
 
 [data-theme='dark'] {
-  --spotlight: rgba(230, 188, 69, 0.08);
-  --spotlight-border: rgba(130, 177, 255, 0.16);
+  --spotlight: rgba(217, 119, 87, 0.09);
+  --spotlight-border: rgba(217, 119, 87, 0.2);
 }
 
 /* Subtle highlighter sweep entrance */
@@ -1548,7 +1557,7 @@ body::before {
 
 .scroll-progress {
   height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--mark-strong));
+  background: linear-gradient(90deg, var(--accent), var(--mark-glow));
   transform-origin: 0% 50%;
   width: 100%;
 }
@@ -1905,7 +1914,7 @@ body::before {
 .pipeline-funnel-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--mark-strong));
+  background: linear-gradient(90deg, var(--accent), var(--mark-glow));
 }
 
 .pipeline-tabs {
