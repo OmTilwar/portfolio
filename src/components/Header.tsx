@@ -54,7 +54,26 @@ export function Header({ theme, onToggleTheme, onOpenCommand }: HeaderProps) {
     <header className="site-header">
       <div className="container header-inner">
         <a href="#top" className="brand" onClick={() => setMenuOpen(false)}>
-          <span className="brand-dot" aria-hidden="true" />
+          <svg
+            className="brand-mark"
+            width="20"
+            height="20"
+            viewBox="0 0 256 256"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M 128 40 V 82 A 46 46 0 1 0 174 128 H 216 A 88 88 0 1 1 128 40 Z"
+            />
+            <rect
+              fill="var(--mark-strong)"
+              x="166"
+              y="40"
+              width="50"
+              height="50"
+              rx="7"
+            />
+          </svg>
           <span>{PROFILE.displayName}</span>
         </a>
 

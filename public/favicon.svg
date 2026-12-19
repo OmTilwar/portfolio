@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Om Tilwar</title>
+  <rect x="4" y="4" width="248" height="248" rx="54" fill="#141413" stroke="#33322e" stroke-width="6"/>
+  <g transform="translate(128,128) scale(0.84) translate(-128,-128)">
+    <path fill="#f3f1ec" d="M 128 40 V 82 A 46 46 0 1 0 174 128 H 216 A 88 88 0 1 1 128 40 Z"/>
+    <rect fill="#d97757" x="166" y="40" width="50" height="50" rx="7"/>
+  </g>
+</svg>

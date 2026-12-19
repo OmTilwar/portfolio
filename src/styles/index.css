@@ -123,13 +123,6 @@ body::before {
   box-shadow: inset 0 -1.5px 0 rgba(217, 119, 87, 0.78);
 }
 
-[data-theme='dark'] .brand-dot {
-  border: none;
-  transform: none;
-  background: var(--mark-strong);
-  box-shadow: 0 0 0 2px var(--accent-soft);
-}
-
 [data-theme='dark'] .btn-primary:hover {
   background: var(--mark-strong);
   border-color: var(--mark-strong);
@@ -211,13 +204,14 @@ body::before {
   letter-spacing: -0.015em;
 }
 
-.brand-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--mark-strong);
-  border: 1px solid var(--ink);
-  transform: rotate(12deg);
+.brand-mark {
+  flex-shrink: 0;
+  color: var(--ink);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(90deg);
 }
 
 .nav {
