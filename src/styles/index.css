@@ -44,27 +44,28 @@
 }
 
 [data-theme='dark'] {
-  --bg: #0f1218;
-  --surface: #151a23;
-  --surface-alt: #1b222e;
-  --ink: #e6e9ef;
-  --ink-soft: #c5cbd6;
-  --muted: #9aa1ae;
-  --rule: #2b313c;
-  --rule-strong: #e6e9ef;
-  --accent: #6ea8fe;
-  --accent-soft: rgba(110, 168, 254, 0.12);
-  --mark: rgba(232, 197, 71, 0.3);
-  --mark-strong: rgba(232, 197, 71, 0.45);
-  --verified-bg: rgba(64, 192, 120, 0.14);
-  --verified-ink: #6ee7a8;
-  --stated-bg: rgba(110, 168, 254, 0.14);
+  /* Dark theme — warm obsidian archival paper + amber highlighter */
+  --bg: #11100e;
+  --surface: #181714;
+  --surface-alt: #211f1b;
+  --ink: #f2efe9;
+  --ink-soft: #cfcac0;
+  --muted: #9a948a;
+  --rule: #2e2c27;
+  --rule-strong: #d8d2c7;
+  --accent: #82b1ff;
+  --accent-soft: rgba(130, 177, 255, 0.12);
+  --mark: rgba(230, 188, 69, 0.24);
+  --mark-strong: #e6bc45;
+  --verified-bg: rgba(52, 211, 153, 0.14);
+  --verified-ink: #6ee7b7;
+  --stated-bg: rgba(130, 177, 255, 0.14);
   --stated-ink: #93c5fd;
-  --caveat-bg: rgba(245, 176, 65, 0.12);
-  --caveat-ink: #f8c471;
-  --shadow-drawer: -12px 0 48px rgba(0, 0, 0, 0.55);
-  --backdrop: rgba(5, 7, 10, 0.68);
-  --header-bg: rgba(15, 18, 24, 0.88);
+  --caveat-bg: rgba(245, 176, 65, 0.11);
+  --caveat-ink: #f5c26b;
+  --shadow-drawer: -16px 0 56px rgba(0, 0, 0, 0.65);
+  --backdrop: rgba(8, 7, 6, 0.72);
+  --header-bg: rgba(17, 16, 14, 0.86);
 }
 
 *,
@@ -116,8 +117,27 @@ body::before {
   opacity: 0.28;
 }
 
+[data-theme='dark'] .mark {
+  box-shadow: inset 0 -1.5px 0 rgba(230, 188, 69, 0.72);
+}
+
+[data-theme='dark'] .btn-primary:hover {
+  background: var(--mark-strong);
+  border-color: var(--mark-strong);
+  color: #11100e;
+}
+
+[data-theme='dark'] .mini-tab.active {
+  color: var(--ink);
+  border-color: var(--mark-strong);
+}
+
+[data-theme='dark'] .caveat-box {
+  border-color: rgba(245, 176, 65, 0.25);
+}
+
 [data-theme='dark'] body::before {
-  opacity: 0.18;
+  opacity: 0.14;
 }
 
 .container {
@@ -1488,8 +1508,8 @@ body::before {
 }
 
 [data-theme='dark'] {
-  --spotlight: rgba(232, 197, 71, 0.09);
-  --spotlight-border: rgba(110, 168, 254, 0.14);
+  --spotlight: rgba(230, 188, 69, 0.08);
+  --spotlight-border: rgba(130, 177, 255, 0.16);
 }
 
 /* Subtle highlighter sweep entrance */
