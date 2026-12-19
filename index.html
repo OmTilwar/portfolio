@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Om Pratap Tilwar — ML & AI Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Om Pratap Tilwar — retrieval systems, LLM agents, voice AI, and computer vision. Every headline number paired with how it was measured."
+    />
+    <meta property="og:title" content="Om Pratap Tilwar — ML & AI Engineer" />
+    <meta
+      property="og:description"
+      content="Retrieval systems, LLM agents, and vision models — with receipts. B.Tech ECE (IoT) at IIIT Nagpur, class of 2027."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('om-theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
