@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type MouseEvent, useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,6 +16,7 @@ import {
   EXPERIENCE,
   FAMILIAR_SKILLS,
   FEATURED_PROJECTS,
+  HERO_RECEIPTS,
   PROFILE,
   RECOGNITION,
   SKILLS,
@@ -22,8 +24,11 @@ import {
   type ProjectCategory,
 } from './data/portfolio';
 import { Header } from './components/Header';
+import { PipelineExplorer } from './components/PipelineExplorer';
+import { NavaaArchToggle } from './components/NavaaArchToggle';
 import { Benchmarks } from './components/Benchmarks';
 import { ProjectDrawer } from './components/ProjectDrawer';
+import { CommandPalette } from './components/CommandPalette';
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
@@ -34,6 +39,8 @@ const CATEGORIES: ProjectCategory[] = [
   'Voice & Audio',
 ];
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const attr = document.documentElement.getAttribute('data-theme');
@@ -41,7 +48,14 @@ export default function App() {
   });
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [heroReceiptIdx, setHeroReceiptIdx] = useState(0);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const allProjects = useMemo(
+    () => [...FEATURED_PROJECTS, ...ARCHIVE_PROJECTS],
+    []
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -52,485 +66,655 @@ export default function App() {
     }
   }, [theme]);
 
+  const showToast = (message: string) => {
+    setToast(message);
+    window.setTimeout(() => {
+      setToast((prev) => (prev === message ? null : prev));
+    }, 2000);
+  };
+
+  const handleCopy = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(label);
+    } catch {
+      showToast('Copy unavailable');
+    }
+  };
+
+  const handleSpotlightMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    e.currentTarget.style.setProperty('--mx', `${x}px`);
+    e.currentTarget.style.setProperty('--my', `${y}px`);
+  };
+
+  const openProjectById = (id: string) => {
+    const found = allProjects.find((p) => p.id === id);
+    if (found) setSelectedProject(found);
+  };
+
   const filteredFeatured = useMemo(() => {
     if (activeCategory === 'All') return FEATURED_PROJECTS;
     return FEATURED_PROJECTS.filter((p) => p.categories.includes(activeCategory));
   }, [activeCategory]);
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 1800);
-    } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
-    }
-  };
+  const activeReceipt = HERO_RECEIPTS[heroReceiptIdx];
 
   return (
-    <div id="top">
-      <Header
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-      />
+    <MotionConfig reducedMotion="user">
+      <div id="top">
+        <Header
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          onOpenCommand={() => setCommandOpen(true)}
+        />
 
-      <main>
-        {/* Hero */}
-        <section className="hero">
-          <div className="container hero-grid">
-            <div>
-              <div className="eyebrow">
-                <span className="status-pulse" aria-hidden="true" />
-                <span>{PROFILE.targeting}</span>
-              </div>
-
-              <h1 className="hero-title">{PROFILE.displayName}</h1>
-              <p className="hero-subtitle">
-                {PROFILE.role} · <span style={{ color: 'var(--muted)' }}>IIIT Nagpur &rsquo;27</span>
-              </p>
-              <p className="hero-bio">{PROFILE.bio}</p>
-
-              <div className="hero-actions">
-                <a href="#work" className="btn btn-primary">
-                  See selected work
-                  <ArrowRight size={15} />
-                </a>
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn"
-                >
-                  <Github size={15} />
-                  GitHub
-                </a>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn"
-                >
-                  <Linkedin size={15} />
-                  LinkedIn
-                </a>
-                <a
-                  href={PROFILE.ieee}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn"
-                >
-                  <BookOpen size={15} />
-                  IEEE Paper
-                </a>
-              </div>
-            </div>
-
-            <aside className="hero-receipt" aria-label="Headline result">
-              <div className="receipt-kicker">
-                <span>Flagship Receipt</span>
-                <span>2026</span>
-              </div>
-              <div className="hero-metric-row">
-                <span className="hero-metric-num mark">{PROFILE.heroMetric}</span>
-                <span className="hero-metric-unit">{PROFILE.heroUnit}</span>
-              </div>
-              <p className="hero-receipt-evidence">{PROFILE.heroEvidence}</p>
-              <div className="hero-stats-strip">
-                <div className="mini-stat">
-                  <strong>46 PRs</strong>
-                  <span>Navaa (Design Stencil)</span>
+        <main>
+          {/* Hero */}
+          <section className="hero">
+            <div className="container hero-grid">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: EASE_OUT }}
+              >
+                <div className="eyebrow">
+                  <span className="status-pulse" aria-hidden="true" />
+                  <span>{PROFILE.targeting}</span>
                 </div>
-                <div className="mini-stat">
-                  <strong>3×</strong>
-                  <span>Hackathon wins</span>
-                </div>
-                <div className="mini-stat">
-                  <strong>{PROFILE.cgpa}</strong>
-                  <span>CGPA · IIITN</span>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </section>
 
-        {/* Experience */}
-        <section id="experience" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div>
-                <span className="section-kicker">Experience</span>
-                <h2 className="section-title">Where I&rsquo;ve shipped</h2>
-              </div>
-              <p className="section-desc">
-                Recent freelance LLM engineering and applied computer-vision research.
-              </p>
-            </div>
+                <h1 className="hero-title">{PROFILE.displayName}</h1>
+                <p className="hero-subtitle">
+                  {PROFILE.role} ·{' '}
+                  <span style={{ color: 'var(--muted)' }}>IIIT Nagpur &rsquo;27</span>
+                </p>
+                <p className="hero-bio">{PROFILE.bio}</p>
 
-            <div className="exp-list">
-              {EXPERIENCE.map((exp) => (
-                <article key={exp.id} className="exp-card">
-                  <div className="exp-top">
-                    <div>
-                      <h3 className="exp-role">
-                        {exp.role},{' '}
-                        <span className="exp-company">{exp.company}</span>
-                      </h3>
-                      <div className="exp-meta">
-                        <span>{exp.dates}</span>
-                        <span>·</span>
-                        <span>{exp.location}</span>
-                        {exp.product && (
-                          <>
-                            <span>·</span>
-                            <span>{exp.product}</span>
-                          </>
+                <div className="hero-actions">
+                  <a href="#work" className="btn btn-primary">
+                    See selected work
+                    <ArrowRight size={15} />
+                  </a>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => setCommandOpen(true)}
+                  >
+                    Quick jump <kbd className="inline-kbd">⌘K</kbd>
+                  </button>
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn"
+                  >
+                    <Github size={15} />
+                    GitHub
+                  </a>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn"
+                  >
+                    <Linkedin size={15} />
+                    LinkedIn
+                  </a>
+                  <a
+                    href={PROFILE.ieee}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn"
+                  >
+                    <BookOpen size={15} />
+                    IEEE Paper
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Interactive Flagship Receipt Deck */}
+              <motion.aside
+                className="hero-receipt spotlight-surface"
+                onMouseMove={handleSpotlightMove}
+                aria-label="Headline receipts"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT }}
+              >
+                <div className="receipt-switcher" role="tablist" aria-label="Choose flagship receipt">
+                  {HERO_RECEIPTS.map((rec, idx) => {
+                    const active = idx === heroReceiptIdx;
+                    return (
+                      <button
+                        key={rec.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        className={`receipt-tab ${active ? 'active' : ''}`}
+                        onClick={() => setHeroReceiptIdx(idx)}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="hero-receipt-pill"
+                            className="receipt-tab-bg"
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          />
                         )}
+                        <span className="receipt-tab-label">{rec.tabLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeReceipt.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18, ease: EASE_OUT }}
+                  >
+                    <div className="receipt-kicker">
+                      <span>{activeReceipt.kicker}</span>
+                      <span>{activeReceipt.year}</span>
+                    </div>
+                    <div className="hero-metric-row">
+                      <span className="hero-metric-num mark mark-animated">
+                        {activeReceipt.metric}
+                      </span>
+                      <span className="hero-metric-unit">{activeReceipt.unit}</span>
+                    </div>
+                    <p className="hero-receipt-evidence">{activeReceipt.evidence}</p>
+                    <div className="hero-stats-strip">
+                      {activeReceipt.stats.map((st) => (
+                        <div key={st.label} className="mini-stat">
+                          <strong>{st.value}</strong>
+                          <span>{st.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="receipt-foot-row">
+                      {activeReceipt.targetProjectId ? (
+                        <button
+                          type="button"
+                          className="inline-link-btn"
+                          onClick={() => openProjectById(activeReceipt.targetProjectId!)}
+                        >
+                          Open receipts <ArrowRight size={13} />
+                        </button>
+                      ) : (
+                        <a href={activeReceipt.targetHref} className="inline-link-btn">
+                          Inspect architecture <ArrowRight size={13} />
+                        </a>
+                      )}
+                      <span className="receipt-counter mono">
+                        0{heroReceiptIdx + 1} / 0{HERO_RECEIPTS.length}
+                      </span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </motion.aside>
+            </div>
+          </section>
+
+          {/* Experience */}
+          <section id="experience" className="section">
+            <div className="container">
+              <div className="section-header">
+                <div>
+                  <span className="section-kicker">Experience</span>
+                  <h2 className="section-title">Where I&rsquo;ve shipped</h2>
+                </div>
+                <p className="section-desc">
+                  Recent freelance LLM engineering and applied computer-vision research. Toggle
+                  the Navaa architecture diff to compare before and after the November rebuild.
+                </p>
+              </div>
+
+              <div className="exp-list">
+                {EXPERIENCE.map((exp, idx) => (
+                  <motion.article
+                    key={exp.id}
+                    className="exp-card spotlight-surface"
+                    onMouseMove={handleSpotlightMove}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT }}
+                  >
+                    <div className="exp-top">
+                      <div>
+                        <h3 className="exp-role">
+                          {exp.role},{' '}
+                          <span className="exp-company">{exp.company}</span>
+                        </h3>
+                        <div className="exp-meta">
+                          <span>{exp.dates}</span>
+                          <span>·</span>
+                          <span>{exp.location}</span>
+                          {exp.product && (
+                            <>
+                              <span>·</span>
+                              <span>{exp.product}</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="exp-badge-metric">
+                        <strong className="mark">{exp.highlightMetric}</strong>
+                        <span>{exp.highlightUnit}</span>
                       </div>
                     </div>
 
-                    <div className="exp-badge-metric">
-                      <strong className="mark">{exp.highlightMetric}</strong>
-                      <span>{exp.highlightUnit}</span>
-                    </div>
-                  </div>
+                    <p className="exp-summary">{exp.summary}</p>
 
-                  <p className="exp-summary">{exp.summary}</p>
+                    {exp.id === 'design-stencil' && <NavaaArchToggle />}
 
-                  <ul className="exp-points">
-                    {exp.points.map((pt, idx) => (
-                      <li key={idx} className="exp-point">
-                        <span>{pt.text}</span>
-                        {pt.metric && (
-                          <span className="exp-point-metric">{pt.metric}</span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="exp-footer">
-                    <div className="ledger-tags">
-                      {exp.stack.map((tech) => (
-                        <span key={tech} className="tag">
-                          {tech}
-                        </span>
+                    <ul className="exp-points">
+                      {exp.points.map((pt, i) => (
+                        <li key={i} className="exp-point">
+                          <span>{pt.text}</span>
+                          {pt.metric && (
+                            <span className="exp-point-metric">{pt.metric}</span>
+                          )}
+                        </li>
                       ))}
+                    </ul>
+
+                    <div className="exp-footer">
+                      <div className="ledger-tags">
+                        {exp.stack.map((tech) => (
+                          <span key={tech} className="tag">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="exp-note">{exp.note}</p>
                     </div>
-                    <p className="exp-note">{exp.note}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Selected Work */}
-        <section id="work" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div>
-                <span className="section-kicker">Selected Work</span>
-                <h2 className="section-title">Projects, with the receipts</h2>
-              </div>
-              <p className="section-desc">
-                Click any row to open the architecture breakdown, verification status, and honest
-                caveats for that result.
-              </p>
-            </div>
-
-            <div className="filter-bar" role="tablist" aria-label="Filter projects by domain">
-              {CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === category}
-                  className={`filter-pill ${activeCategory === category ? 'active' : ''}`}
-                  onClick={() => setActiveCategory(category)}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-
-            <div className="ledger">
-              {filteredFeatured.map((project) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  className="ledger-row"
-                  onClick={() => setSelectedProject(project)}
-                >
-                  <div className="ledger-left">
-                    <div className="ledger-title-line">
-                      <h3 className="ledger-name">{project.name}</h3>
-                      <span className="ledger-subtitle">{project.shortTitle}</span>
-                    </div>
-                    <p className="ledger-tagline">{project.tagline}</p>
-                    <div className="ledger-tags">
-                      {project.stack.slice(0, 6).map((tech) => (
-                        <span key={tech} className="tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="ledger-right">
-                    <div className="metric-head">
-                      <span className="metric-value mark">{project.headlineMetric}</span>
-                      <span className="metric-unit">{project.headlineUnit}</span>
-                    </div>
-                    <div className="metric-context">{project.headlineContext}</div>
-                    <p className="metric-evidence">{project.evidenceSummary}</p>
-                    <span className="ledger-action">
-                      Read architecture &amp; caveats <ArrowRight size={13} />
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Visual Benchmarks */}
-        <Benchmarks />
-
-        {/* Also Built */}
-        <section className="section">
-          <div className="container">
-            <div className="section-header">
-              <div>
-                <span className="section-kicker">Archive</span>
-                <h2 className="section-title">Also built</h2>
-              </div>
-              <p className="section-desc">
-                Robotics drivers, generative photography, SQL forecasting, speech ETL, and VLM
-                evaluation tools on public GitHub.
-              </p>
-            </div>
-
-            <div className="archive-grid">
-              {ARCHIVE_PROJECTS.map((project) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  className="archive-card"
-                  onClick={() => setSelectedProject(project)}
-                >
-                  <div className="archive-top">
-                    <h3 className="archive-name">{project.name}</h3>
-                    <span className="archive-metric">
-                      {project.headlineMetric} {project.headlineUnit}
-                    </span>
-                  </div>
-                  <p className="archive-desc">{project.tagline}</p>
-                  <div className="archive-foot">
-                    <div className="ledger-tags">
-                      {project.stack.slice(0, 4).map((tech) => (
-                        <span key={tech} className="tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <ArrowUpRight size={14} color="var(--muted)" />
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Recognition & Open Source */}
-        <section id="recognition" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div>
-                <span className="section-kicker">Recognition &amp; Open Source</span>
-                <h2 className="section-title">Papers, competitions &amp; PRs</h2>
+                  </motion.article>
+                ))}
               </div>
             </div>
+          </section>
 
-            <div className="rec-list">
-              {RECOGNITION.map((item) => (
-                <div key={item.title} className="rec-row">
-                  <div className="rec-badge">
-                    <span className="mark">{item.badge}</span>
-                  </div>
-                  <div>
-                    <h3 className="rec-title">{item.title}</h3>
-                    <p className="rec-detail">{item.detail}</p>
-                    {item.link && (
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="rec-link"
-                      >
-                        {item.linkLabel} <ArrowUpRight size={12} />
-                      </a>
-                    )}
-                  </div>
-                  <div className="rec-meta">{item.meta}</div>
+          {/* Interactive 10M-Scale Pipeline Explorer */}
+          <PipelineExplorer onOpenProject={openProjectById} />
+
+          {/* Selected Work */}
+          <section id="work" className="section">
+            <div className="container">
+              <div className="section-header">
+                <div>
+                  <span className="section-kicker">Selected Work</span>
+                  <h2 className="section-title">Projects, with the receipts</h2>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Skills */}
-        <section id="skills" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div>
-                <span className="section-kicker">Toolkit</span>
-                <h2 className="section-title">What I actually build with</h2>
+                <p className="section-desc">
+                  Click any row to open its case-study drawer. Use <kbd className="inline-kbd">←</kbd>{' '}
+                  <kbd className="inline-kbd">→</kbd> inside the drawer to flip through all 13 repos.
+                </p>
               </div>
-              <p className="section-desc">
-                Tools I&rsquo;ve shipped projects or PRs in. Exposure-only technologies are listed
-                separately below.
-              </p>
-            </div>
 
-            <div className="skills-table">
-              {SKILLS.map((group) => (
-                <div key={group.area} className="skill-row">
-                  <div className="skill-area">{group.area}</div>
-                  <div className="skill-items">
-                    {group.items.map((item) => (
-                      <span key={item} className="skill-chip">
-                        {item}
+              <div className="filter-bar" role="tablist" aria-label="Filter projects by domain">
+                {CATEGORIES.map((category) => {
+                  const active = activeCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={`filter-pill ${active ? 'active' : ''}`}
+                      onClick={() => setActiveCategory(category)}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="work-filter-pill"
+                          className="filter-pill-bg"
+                          transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                        />
+                      )}
+                      <span className="filter-pill-label">{category}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <motion.div layout className="ledger">
+                <AnimatePresence mode="popLayout">
+                  {filteredFeatured.map((project) => (
+                    <motion.button
+                      key={project.id}
+                      type="button"
+                      layout
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.22, ease: EASE_OUT }}
+                      className="ledger-row spotlight-surface"
+                      onMouseMove={handleSpotlightMove}
+                      onClick={() => setSelectedProject(project)}
+                    >
+                      <div className="ledger-left">
+                        <div className="ledger-title-line">
+                          <h3 className="ledger-name">{project.name}</h3>
+                          <span className="ledger-subtitle">{project.shortTitle}</span>
+                        </div>
+                        <p className="ledger-tagline">{project.tagline}</p>
+                        <div className="ledger-tags">
+                          {project.stack.slice(0, 6).map((tech) => (
+                            <span key={tech} className="tag">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="ledger-right">
+                        <div className="metric-head">
+                          <span className="metric-value mark">{project.headlineMetric}</span>
+                          <span className="metric-unit">{project.headlineUnit}</span>
+                        </div>
+                        <div className="metric-context">{project.headlineContext}</div>
+                        <p className="metric-evidence">{project.evidenceSummary}</p>
+                        <span className="ledger-action">
+                          Read architecture &amp; caveats{' '}
+                          <ArrowRight size={13} className="ledger-arrow" />
+                        </span>
+                      </div>
+                    </motion.button>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* Interactive Benchmark Lab */}
+          <Benchmarks />
+
+          {/* Also Built */}
+          <section className="section">
+            <div className="container">
+              <div className="section-header">
+                <div>
+                  <span className="section-kicker">Archive</span>
+                  <h2 className="section-title">Also built</h2>
+                </div>
+                <p className="section-desc">
+                  Robotics drivers, generative photography, SQL forecasting, speech ETL, and VLM
+                  evaluation tools on public GitHub.
+                </p>
+              </div>
+
+              <div className="archive-grid">
+                {ARCHIVE_PROJECTS.map((project, idx) => (
+                  <motion.button
+                    key={project.id}
+                    type="button"
+                    className="archive-card spotlight-surface"
+                    onMouseMove={handleSpotlightMove}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE_OUT }}
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    <div className="archive-top">
+                      <h3 className="archive-name">{project.name}</h3>
+                      <span className="archive-metric">
+                        {project.headlineMetric} {project.headlineUnit}
+                      </span>
+                    </div>
+                    <p className="archive-desc">{project.tagline}</p>
+                    <div className="archive-foot">
+                      <div className="ledger-tags">
+                        {project.stack.slice(0, 4).map((tech) => (
+                          <span key={tech} className="tag">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <ArrowUpRight size={14} className="archive-arrow" />
+                    </div>
+                  </motion.button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Recognition & Open Source */}
+          <section id="recognition" className="section">
+            <div className="container">
+              <div className="section-header">
+                <div>
+                  <span className="section-kicker">Recognition &amp; Open Source</span>
+                  <h2 className="section-title">Papers, competitions &amp; PRs</h2>
+                </div>
+              </div>
+
+              <div className="rec-list">
+                {RECOGNITION.map((item, idx) => (
+                  <motion.div
+                    key={item.title}
+                    className="rec-row"
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.35, delay: idx * 0.05, ease: EASE_OUT }}
+                  >
+                    <div className="rec-badge">
+                      <span className="mark">{item.badge}</span>
+                    </div>
+                    <div>
+                      <h3 className="rec-title">{item.title}</h3>
+                      <p className="rec-detail">{item.detail}</p>
+                      {item.link && (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rec-link"
+                        >
+                          {item.linkLabel} <ArrowUpRight size={12} />
+                        </a>
+                      )}
+                    </div>
+                    <div className="rec-meta">{item.meta}</div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Skills */}
+          <section id="skills" className="section">
+            <div className="container">
+              <div className="section-header">
+                <div>
+                  <span className="section-kicker">Toolkit</span>
+                  <h2 className="section-title">What I actually build with</h2>
+                </div>
+                <p className="section-desc">
+                  Tools I&rsquo;ve shipped projects or PRs in. Exposure-only technologies are
+                  listed separately below.
+                </p>
+              </div>
+
+              <div className="skills-table">
+                {SKILLS.map((group) => (
+                  <div key={group.area} className="skill-row">
+                    <div className="skill-area">{group.area}</div>
+                    <div className="skill-items">
+                      {group.items.map((item) => (
+                        <span key={item} className="skill-chip">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="familiar-box">
+                <strong>Exposure / Familiar only:</strong> {FAMILIAR_SKILLS.join(' · ')}. Listed
+                honestly here rather than claimed as production project work.
+              </div>
+            </div>
+          </section>
+
+          {/* Education */}
+          <section className="section">
+            <div className="container">
+              <div className="section-header">
+                <div>
+                  <span className="section-kicker">Education</span>
+                  <h2 className="section-title">Academic background</h2>
+                </div>
+              </div>
+
+              <div className="edu-card spotlight-surface" onMouseMove={handleSpotlightMove}>
+                <div>
+                  <h3 className="edu-school">{PROFILE.institution}</h3>
+                  <p className="edu-degree">
+                    {PROFILE.degree} · {PROFILE.dates}
+                  </p>
+                  <div className="ledger-tags">
+                    {PROFILE.coursework.map((course) => (
+                      <span key={course} className="tag">
+                        {course}
                       </span>
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="familiar-box">
-              <strong>Exposure / Familiar only:</strong> {FAMILIAR_SKILLS.join(' · ')}. Listed
-              honestly here rather than claimed as production project work.
-            </div>
-          </div>
-        </section>
-
-        {/* Education */}
-        <section className="section">
-          <div className="container">
-            <div className="section-header">
-              <div>
-                <span className="section-kicker">Education</span>
-                <h2 className="section-title">Academic background</h2>
-              </div>
-            </div>
-
-            <div className="edu-card">
-              <div>
-                <h3 className="edu-school">{PROFILE.institution}</h3>
-                <p className="edu-degree">
-                  {PROFILE.degree} · {PROFILE.dates}
-                </p>
-                <div className="ledger-tags">
-                  {PROFILE.coursework.map((course) => (
-                    <span key={course} className="tag">
-                      {course}
-                    </span>
-                  ))}
+                <div className="edu-gpa">
+                  <strong className="mark">{PROFILE.cgpa}</strong>
+                  <span>CGPA / 10.0</span>
                 </div>
               </div>
-              <div className="edu-gpa">
-                <strong className="mark">{PROFILE.cgpa}</strong>
-                <span>CGPA / 10.0</span>
+            </div>
+          </section>
+        </main>
+
+        {/* Footer / Contact */}
+        <footer id="contact" className="footer">
+          <div className="container">
+            <div className="footer-grid">
+              <div>
+                <span className="section-kicker">Get in touch</span>
+                <h2 className="footer-heading">
+                  Building retrieval, agents, or ML systems? Let&rsquo;s talk.
+                </h2>
+                <p className="section-desc">
+                  {PROFILE.targeting}. Happy to open any public repository and walk through how
+                  the numbers were measured.
+                </p>
+              </div>
+
+              <div className="contact-links">
+                <button
+                  type="button"
+                  className="contact-link"
+                  onClick={() => handleCopy(PROFILE.email, 'Email copied to clipboard')}
+                  style={{ width: '100%' }}
+                >
+                  <span className="contact-link-left">
+                    <Mail size={16} />
+                    <span>Email</span>
+                  </span>
+                  <span
+                    className="contact-link-right"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  >
+                    {PROFILE.email}
+                    <Copy size={12} />
+                  </span>
+                </button>
+
+                <a
+                  href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                  className="contact-link"
+                >
+                  <span className="contact-link-left">
+                    <Phone size={16} />
+                    <span>Phone</span>
+                  </span>
+                  <span className="contact-link-right">{PROFILE.phone}</span>
+                </a>
+
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-link"
+                >
+                  <span className="contact-link-left">
+                    <Github size={16} />
+                    <span>GitHub</span>
+                  </span>
+                  <span className="contact-link-right">@OmTilwar</span>
+                </a>
+
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-link"
+                >
+                  <span className="contact-link-left">
+                    <Linkedin size={16} />
+                    <span>LinkedIn</span>
+                  </span>
+                  <span className="contact-link-right">/in/omtilwar</span>
+                </a>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
 
-      {/* Footer / Contact */}
-      <footer id="contact" className="footer">
-        <div className="container">
-          <div className="footer-grid">
-            <div>
-              <span className="section-kicker">Get in touch</span>
-              <h2 className="footer-heading">
-                Building retrieval, agents, or ML systems? Let&rsquo;s talk.
-              </h2>
-              <p className="section-desc">
-                {PROFILE.targeting}. Happy to open any public repository and walk through how the
-                numbers were measured.
-              </p>
-            </div>
-
-            <div className="contact-links">
-              <button
-                type="button"
-                className="contact-link"
-                onClick={handleCopyEmail}
-                style={{ width: '100%' }}
-              >
-                <span className="contact-link-left">
-                  {copiedEmail ? <Check size={16} /> : <Mail size={16} />}
-                  <span>
-                    Email
-                    {copiedEmail && <span className="copy-toast">copied</span>}
-                  </span>
-                </span>
-                <span className="contact-link-right" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  {PROFILE.email}
-                  <Copy size={12} />
-                </span>
-              </button>
-
-              <a
-                href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                className="contact-link"
-              >
-                <span className="contact-link-left">
-                  <Phone size={16} />
-                  <span>Phone</span>
-                </span>
-                <span className="contact-link-right">{PROFILE.phone}</span>
-              </a>
-
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-link"
-              >
-                <span className="contact-link-left">
-                  <Github size={16} />
-                  <span>GitHub</span>
-                </span>
-                <span className="contact-link-right">@OmTilwar</span>
-              </a>
-
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-link"
-              >
-                <span className="contact-link-left">
-                  <Linkedin size={16} />
-                  <span>LinkedIn</span>
-                </span>
-                <span className="contact-link-right">/in/omtilwar</span>
-              </a>
+            <div className="footer-bottom">
+              <span>{PROFILE.name} · IIIT Nagpur</span>
+              <span>
+                Press <kbd className="inline-kbd">⌘K</kbd> anywhere to jump · Every number links
+                to its receipt.
+              </span>
             </div>
           </div>
+        </footer>
 
-          <div className="footer-bottom">
-            <span>{PROFILE.name} · IIIT Nagpur</span>
-            <span>Every headline number links to the code or log behind it.</span>
-          </div>
-        </div>
-      </footer>
+        <ProjectDrawer
+          project={selectedProject}
+          allProjects={allProjects}
+          onClose={() => setSelectedProject(null)}
+          onSelectProject={setSelectedProject}
+          onCopy={handleCopy}
+        />
 
-      <ProjectDrawer
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-    </div>
+        <CommandPalette
+          open={commandOpen}
+          onOpenChange={setCommandOpen}
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          onSelectProject={setSelectedProject}
+          onCopy={handleCopy}
+        />
+
+        <AnimatePresence>
+          {toast && (
+            <div className="toast-wrap" role="status" aria-live="polite">
+              <motion.div
+                className="toast"
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+              >
+                <Check size={14} />
+                <span>{toast}</span>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }

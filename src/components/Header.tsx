@@ -1,23 +1,54 @@
-import { useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  onOpenCommand: () => void;
 }
 
 const NAV_ITEMS = [
   { href: '#experience', label: 'Experience' },
+  { href: '#pipeline', label: 'Pipeline' },
   { href: '#work', label: 'Work' },
   { href: '#benchmarks', label: 'Benchmarks' },
   { href: '#recognition', label: 'Recognition' },
   { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
 ];
 
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header({ theme, onToggleTheme, onOpenCommand }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>('');
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 34,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.querySelector(item.href)).filter(
+      Boolean
+    ) as Element[];
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveId(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-22% 0px -60% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="site-header">
@@ -28,14 +59,40 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         </a>
 
         <nav className="nav" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const active = activeId === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`nav-link ${active ? 'active' : ''}`}
+              >
+                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    className="nav-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
+          <button
+            type="button"
+            className="cmd-trigger"
+            onClick={onOpenCommand}
+            aria-label="Open command menu (Ctrl+K)"
+            title="Command menu (⌘K / Ctrl+K)"
+          >
+            <Search size={13} />
+            <span className="cmd-trigger-text">Jump…</span>
+            <kbd>⌘K</kbd>
+          </button>
+
           <button
             type="button"
             className="icon-btn"
@@ -58,6 +115,13 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         </div>
       </div>
 
+      {/* Scroll-linked reading progress hairline */}
+      <motion.div
+        className="scroll-progress"
+        style={{ scaleX: progressScale }}
+        aria-hidden="true"
+      />
+
       <div className={`mobile-nav ${menuOpen ? 'open' : ''}`}>
         {NAV_ITEMS.map((item) => (
           <a
@@ -69,6 +133,9 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             {item.label}
           </a>
         ))}
+        <a href="#contact" className="nav-link" onClick={() => setMenuOpen(false)}>
+          Contact
+        </a>
       </div>
     </header>
   );

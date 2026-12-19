@@ -881,3 +881,317 @@ export const FAMILIAR_SKILLS = [
   'Azure',
   'Power BI',
 ];
+
+export interface HeroReceipt {
+  id: string;
+  tabLabel: string;
+  kicker: string;
+  year: string;
+  metric: string;
+  unit: string;
+  evidence: string;
+  targetProjectId?: string;
+  targetHref: string;
+  stats: { value: string; label: string }[];
+}
+
+export const HERO_RECEIPTS: HeroReceipt[] = [
+  {
+    id: 'amazon-er',
+    tabLabel: 'Entity Resolution',
+    kicker: 'Amazon ML Challenge 2026',
+    year: 'Public LB',
+    metric: '0.9837',
+    unit: 'macro F0.5',
+    evidence:
+      'Matched 9.97M noisy multilingual business records (US/India/France) to 1.73M reference entities. Ranked 724th with a team of two.',
+    targetProjectId: 'amazon-er',
+    targetHref: '#pipeline',
+    stats: [
+      { value: '99.31%', label: 'Blocking recall' },
+      { value: '4×', label: 'Cross-encoders' },
+      { value: '18', label: 'Iterations' },
+    ],
+  },
+  {
+    id: 'missense-ml',
+    tabLabel: 'Bio ML',
+    kicker: 'B.Tech Major Project · ClinVar',
+    year: 'Time-Travel',
+    metric: '0.987',
+    unit: 'AUROC',
+    evidence:
+      'Evaluated on 124,139 missense variants first labelled after Jan 2023. Beats REVEL (0.975) and AlphaMissense (0.966) with strict leakage controls.',
+    targetProjectId: 'missense-ml',
+    targetHref: '#benchmarks',
+    stats: [
+      { value: '0.967', label: 'AUPRC' },
+      { value: '0.983', label: 'Rare-var AUROC' },
+      { value: '124k', label: 'Test variants' },
+    ],
+  },
+  {
+    id: 'navaa',
+    tabLabel: 'LLM Agents',
+    kicker: 'Design Stencil · Navaa',
+    year: 'Oct–Nov 2026',
+    metric: '46',
+    unit: 'merged PRs',
+    evidence:
+      'Re-architected a WhatsApp AI task assistant into one structured-output LLM reader + flow engine across 11 flow families, deleting 10.4k legacy lines.',
+    targetHref: '#experience',
+    stats: [
+      { value: '−10.4k', label: 'Legacy lines' },
+      { value: '132/132', label: 'Sim turns' },
+      { value: '810', label: 'Jest tests' },
+    ],
+  },
+];
+
+export interface PipelineStage {
+  id: string;
+  step: string;
+  title: string;
+  shortTitle: string;
+  volumeLabel: string;
+  volumePct: number;
+  headlineStat: string;
+  headlineLabel: string;
+  summary: string;
+  techniques: string[];
+  whyItMattered: string;
+}
+
+export const ER_PIPELINE_STAGES: PipelineStage[] = [
+  {
+    id: 'normalize',
+    step: '01',
+    title: 'Country-agnostic normalization',
+    shortTitle: 'Normalize',
+    volumeLabel: '9,969,589 noisy records',
+    volumePct: 100,
+    headlineStat: '10.7%',
+    headlineLabel: 'exact name matches',
+    summary:
+      'Raw S2+S3 records mix typos, F/K/A and DBA aliases, Devanagari/Kannada scripts, and missing or reordered addresses across US, India, and France.',
+    techniques: ['NFKC', 'Indic transliteration', 'Legal-suffix canonicalization', 'Alias splitting', 'Postcode/house extraction'],
+    whyItMattered:
+      'Only 10.7% of true matches were string-equal names, so naive exact joins would miss almost 90% of the ground truth before modeling even began.',
+  },
+  {
+    id: 'blocking',
+    step: '02',
+    title: 'Fine-tuned multilingual blocking',
+    shortTitle: 'Block',
+    volumeLabel: 'Top-20 per record + exact keys',
+    volumePct: 78,
+    headlineStat: '99.31%',
+    headlineLabel: 'pair recall (+1.02 pts)',
+    summary:
+      'Fine-tuned a multilingual-e5-base bi-encoder on 3M pairs with in-batch-negative contrastive loss to retrieve candidates per country alongside exact keys.',
+    techniques: ['multilingual-e5-base', '3M contrastive pairs', 'In-batch negatives', 'Per-country top-20'],
+    whyItMattered:
+      'Lifted blocking recall from 98.29% to 99.31%. Final error analysis traced 4,507 unrecoverable val misses and found only 10 were retrieval failures.',
+  },
+  {
+    id: 'stage1',
+    step: '03',
+    title: 'Stage-1 LightGBM candidate ranker',
+    shortTitle: 'Rank',
+    volumeLabel: '29.9M candidate pairs',
+    volumePct: 54,
+    headlineStat: '99.89%',
+    headlineLabel: 'reachable pairs kept',
+    summary:
+      'Fast ~40-feature LightGBM ranker trims the candidate pool down to the top-3 entities per record so expensive cross-encoders only score plausible pairs.',
+    techniques: ['LightGBM (~40 features)', 'RapidFuzz similarity', 'Top-3 per record', 'Polars / PyArrow'],
+    whyItMattered:
+      'Cut cross-encoder compute drastically while retaining 99.89% of reachable true matches inside 29.9M scored pairs.',
+  },
+  {
+    id: 'cross-encoders',
+    step: '04',
+    title: '4× Cross-encoders + stacker',
+    shortTitle: 'Rerank',
+    volumeLabel: '4 fine-tuned transformer models',
+    volumePct: 36,
+    headlineStat: '0.9735',
+    headlineLabel: 'LB F0.5 pre-gate',
+    summary:
+      'Ensembled 2× bge-reranker-v2-m3 and 2× mDeBERTa-v3-base (hard-negative v1 + 3 rounds of self-training), stacked with cross-fitted LightGBM and a query-level gate.',
+    techniques: ['bge-reranker-v2-m3', 'mDeBERTa-v3-base', 'Cross-fitted stacker', 'France self-training'],
+    whyItMattered:
+      '3 rounds of pseudo-labelling on unlabeled France records dropped the share of uncertain records from 7.2% to 4.9%.',
+  },
+  {
+    id: 'decision',
+    step: '05',
+    title: 'Orphan simulation & decision layer',
+    shortTitle: 'Decide',
+    volumeLabel: '5.88M final assignments',
+    volumePct: 22,
+    headlineStat: '0.9837',
+    headlineLabel: 'final public LB F0.5',
+    summary:
+      'Macro F0.5 weights precision 2×, so a single false merge can zero an entity. We simulated distractors in CV and applied per-country caps and ambiguity drops.',
+    techniques: ['Orphan simulation (25% dropped)', 'Per-S1 caps', 'Duplicate consistency', 'Ambiguity drops'],
+    whyItMattered:
+      'Orphan simulation delivered the largest single leaderboard jump (+0.0043 F0.5), and the France ambiguity drop removed 6,890 risky merges.',
+  },
+];
+
+export interface NavaaArchMode {
+  id: 'oct' | 'nov';
+  label: string;
+  title: string;
+  subtitle: string;
+  flow: { label: string; detail: string; emphasis?: boolean }[];
+  stats: { value: string; label: string }[];
+  summary: string;
+}
+
+export const NAVAA_ARCH_MODES: Record<'oct' | 'nov', NavaaArchMode> = {
+  oct: {
+    id: 'oct',
+    label: 'Oct · Intent Router',
+    title: 'Extended teammate’s router & split message worker',
+    subtitle: 'Original path (replaced on 12 Nov)',
+    flow: [
+      { label: 'Webhook + Worker', detail: '2,482-line file split into 18 → 31 ordered handlers' },
+      { label: '~50 Keyword Rules', detail: 'Pre-model heuristics routing edge cases' },
+      { label: 'Intent Router', detail: 'Single intent + slots per message (reasoning low: 2.4 → 2.0 s)' },
+      { label: 'Per-Feature Fixes', detail: 'Open-question & button edge cases handled per handler' },
+    ],
+    stats: [
+      { value: '31', label: 'Ordered handlers' },
+      { value: '~50', label: 'Keyword rules' },
+      { value: '2.4 → 2.0 s', label: 'Router median' },
+      { value: '302', label: 'Tests passing' },
+    ],
+    summary:
+      'Mixed messages could drop a second request, and every new feature required another rule plus custom open-question handling. I refactored the worker (main fn ~1,400 → ~60 lines) and built the eval harness first.',
+  },
+  nov: {
+    id: 'nov',
+    label: 'Nov · Reader + Engine',
+    title: 'Re-architected into typed actions + one flow engine',
+    subtitle: '16 PRs (#57–#71, #74) · switched on 12 Nov',
+    flow: [
+      { label: 'Strict JSON Reader', detail: '1 OpenAI call emits 20 typed actions with short handles', emphasis: true },
+      { label: 'Validate & Persist', detail: 'Handles resolved to IDs; reading saved for idempotent retries' },
+      { label: 'Shared Flow Engine', detail: '11 flow families; parking, queuing & stale buttons handled once', emphasis: true },
+      { label: 'Nightly CI Gate', detail: '143-case reader eval + 132/132 simulator turns on Postgres' },
+    ],
+    stats: [
+      { value: '−10,433', label: 'Lines deleted' },
+      { value: '20', label: 'Typed action kinds' },
+      { value: '132 / 132', label: 'Sim turns passing' },
+      { value: '$0.82 → $0.48', label: 'Per 1k msgs (gpt-6-luna)' },
+    ],
+    summary:
+      'Handles (P2, D1, F, L3, O1) keep raw DB IDs out of the prompt, action keys stop retried WhatsApp webhooks from double-writing, and moving to gpt-6-luna cut reader cost by 41% at OpenAI list prices.',
+  },
+};
+
+export interface MissenseView {
+  id: string;
+  label: string;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  min: number;
+  max: number;
+  higherIsBetter: boolean;
+  footnote: string;
+  items: { label: string; value: number; note: string; highlight?: boolean }[];
+}
+
+export const MISSENSE_VIEWS: MissenseView[] = [
+  {
+    id: 'auroc',
+    label: 'Time-Travel AUROC',
+    kicker: 'Primary Evaluation · n = 124,139',
+    title: 'ClinVar post-2023 AUROC (non-circular)',
+    subtitle: 'Variants first given confident labels after the Jan 2023 training era.',
+    min: 0.85,
+    max: 1.0,
+    higherIsBetter: true,
+    footnote:
+      'Model D (XGBoost + ESM-2) reaches 0.987 (95% CI 0.986–0.987), beating REVEL (0.975) and AlphaMissense (0.966). ClinVar-trained tools (ClinPred, MetaRNN, VARITY) are excluded for circularity.',
+    items: [
+      { label: 'XGBoost + ESM-2 (Ours)', value: 0.987, note: '95% CI 0.986–0.987', highlight: true },
+      { label: 'XGBoost (no ESM-2)', value: 0.984, note: '−0.003 vs Model D' },
+      { label: 'REVEL', value: 0.975, note: 'Non-circular baseline' },
+      { label: 'Logistic regression', value: 0.974, note: 'Linear baseline' },
+      { label: 'AlphaMissense', value: 0.966, note: 'Non-circular baseline' },
+      { label: 'ESM1b (dbNSFP)', value: 0.94, note: 'Zero-shot PLM' },
+      { label: 'CADD', value: 0.939, note: 'Non-circular baseline' },
+      { label: 'PrimateAI', value: 0.89, note: 'Non-circular baseline' },
+    ],
+  },
+  {
+    id: 'auprc',
+    label: 'Time-Travel AUPRC',
+    kicker: 'Class-Imbalanced Precision-Recall · 24.4% Pathogenic',
+    title: 'ClinVar post-2023 AUPRC',
+    subtitle: 'Stricter ranking test when benign variants outnumber pathogenic ones ~3:1.',
+    min: 0.6,
+    max: 1.0,
+    higherIsBetter: true,
+    footnote:
+      'Adding ESM-2 650M features lifted AUPRC by +0.007 over tabular XGBoost alone (0.960 → 0.967) and +0.031 over REVEL (0.936).',
+    items: [
+      { label: 'XGBoost + ESM-2 (Ours)', value: 0.967, note: '+0.007 from ESM-2', highlight: true },
+      { label: 'XGBoost (no ESM-2)', value: 0.96, note: 'Without PLM features' },
+      { label: 'REVEL', value: 0.936, note: 'Non-circular baseline' },
+      { label: 'Logistic regression', value: 0.929, note: 'Linear baseline' },
+      { label: 'AlphaMissense', value: 0.904, note: 'Non-circular baseline' },
+      { label: 'ESM1b (dbNSFP)', value: 0.855, note: 'Zero-shot PLM' },
+      { label: 'CADD', value: 0.799, note: 'Non-circular baseline' },
+      { label: 'PrimateAI', value: 0.673, note: 'Non-circular baseline' },
+    ],
+  },
+  {
+    id: 'unseen',
+    label: 'Unseen Genes',
+    kicker: 'Hardest Split · n = 26,268 (405 Pathogenic)',
+    title: 'New genes with zero 2023 labels (AUPRC)',
+    subtitle: 'Testing cross-gene generalization where only 1.5% of variants are pathogenic.',
+    min: 0.5,
+    max: 0.9,
+    higherIsBetter: true,
+    footnote:
+      'Honest split: Model D posts the top AUPRC (0.813) among non-circular tools, though its AUROC (0.973) trails AlphaMissense (0.986) and CADD (0.989) here.',
+    items: [
+      { label: 'XGBoost + ESM-2 (Ours)', value: 0.813, note: 'Best non-circular AUPRC', highlight: true },
+      { label: 'AlphaMissense', value: 0.759, note: 'Higher AUROC (0.986)' },
+      { label: 'REVEL', value: 0.646, note: '−0.167 vs Model D' },
+    ],
+  },
+  {
+    id: 'calibration',
+    label: 'Calibration (ECE)',
+    kicker: 'Honest Negative Result · Lower Is Better',
+    title: 'Expected Calibration Error across splits',
+    subtitle: 'Probabilities stay sharp within one era but drift over-confident over time.',
+    min: 0.0,
+    max: 0.1,
+    higherIsBetter: false,
+    footnote:
+      'Part of the shift comes from class balance dropping from 38.6% pathogenic (2023) to 24.4% (post-2023). Unsupervised EM label-shift correction lowers ECE from 0.084 → 0.065 (Brier 0.052 → 0.044).',
+    items: [
+      { label: 'Gene-disjoint 5-fold CV', value: 0.004, note: 'In-era · Brier 0.035' },
+      { label: 'Random 80/20 split', value: 0.015, note: 'In-era · Brier 0.030' },
+      { label: 'Time-travel + EM correction', value: 0.065, note: 'Brier 0.044 (ours)', highlight: true },
+      { label: 'Time-travel (raw isotonic)', value: 0.084, note: 'Brier 0.052 · over-confident' },
+    ],
+  },
+];
+
+export const AMAZON_GAINS = [
+  { label: 'Orphan simulation (25% dropped)', delta: '+0.0043', metric: 'LB macro F0.5', note: 'Largest single gain; matched test distractor rate' },
+  { label: 'Contrastive e5-base blocking', delta: '+1.02 pts', metric: '98.29% → 99.31%', note: '3M pairs trained with in-batch negatives' },
+  { label: 'France self-training (3 rounds)', delta: '−2.3 pts', metric: '7.2% → 4.9% uncertain', note: 'Multi-model agreement pseudo-labels' },
+  { label: 'Error analysis (unrecoverable misses)', delta: '10 / 4,507', metric: 'retrieval misses', note: '>50% of residuals unresolvable from data' },
+];
+
