@@ -3497,3 +3497,44 @@ html.lenis body {
   color: var(--mark-strong);
   display: block;
 }
+
+/* ── Loader Live-Signed Signature Layout ────────────────── */
+.ln-loader-sig-wrap {
+  width: min(560px, 88vw);
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.ln-loader-signature {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: #d2ff00;
+}
+
+.ln-loader-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(420px, 82vw);
+}
+
+.ln-loader-progress-meta .ln-loader-track {
+  flex: 1;
+  width: auto;
+}
+
+.ln-loader-pct {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f2f3ee;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ln-loader-pct span {
+  color: #d2ff00;
+  margin-left: 2px;
+}
