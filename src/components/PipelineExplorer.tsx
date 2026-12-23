@@ -30,7 +30,7 @@ export function PipelineExplorer({ onOpenProject }: PipelineExplorerProps) {
         </div>
 
         <div className="pipeline-shell">
-          {/* Funnel bar */}
+          {/* Step progress bar */}
           <div className="pipeline-funnel-meta">
             <span>
               Stage {stage.step} of 0{ER_PIPELINE_STAGES.length}
@@ -40,7 +40,7 @@ export function PipelineExplorer({ onOpenProject }: PipelineExplorerProps) {
           <div className="pipeline-funnel-track" aria-hidden="true">
             <motion.div
               className="pipeline-funnel-fill"
-              animate={{ width: `${stage.volumePct}%` }}
+              animate={{ width: `${((activeIndex + 1) / ER_PIPELINE_STAGES.length) * 100}%` }}
               transition={{ type: 'spring', stiffness: 260, damping: 28 }}
             />
           </div>
