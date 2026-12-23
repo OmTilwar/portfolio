@@ -371,6 +371,9 @@ export default function App() {
           {/* Velocity-reactive telemetry marquee (Lando-inspired pacing band) */}
           <KineticMarquee />
 
+          {/* Centered uppercase manifesto band (between Home and Experience) */}
+          <KineticStatement />
+
           {/* Experience */}
           <section id="experience" className="section">
             <div className="container">
@@ -454,9 +457,6 @@ export default function App() {
 
           {/* Interactive 10M-Scale Pipeline Explorer */}
           <PipelineExplorer onOpenProject={openProjectById} />
-
-          {/* Scroll-scrubbed kinetic statement (landonorris-style opposing typography) */}
-          <KineticStatement />
 
           {/* Selected Work */}
           <section id="work" className="section">
