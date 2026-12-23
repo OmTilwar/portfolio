@@ -29,7 +29,7 @@ export function LoaderScreen({ onComplete }: LoaderScreenProps) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const duration = 1150;
+    const duration = 2300;
     const start = performance.now();
     let rafId = 0;
     let closeTimer = 0;
@@ -37,8 +37,8 @@ export function LoaderScreen({ onComplete }: LoaderScreenProps) {
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / duration);
-      // Fast start, slight telemetry pause near 82%, crisp snap to 100
-      const eased = 1 - Math.pow(1 - t, 3);
+      // Smooth ease-out climb with crisp arrival at 100%
+      const eased = 1 - Math.pow(1 - t, 2.4);
       setProgress(Math.round(eased * 100));
 
       if (t < 1) {
@@ -53,7 +53,7 @@ export function LoaderScreen({ onComplete }: LoaderScreenProps) {
           document.body.style.overflow = prevOverflow;
           setVisible(false);
           onComplete?.();
-        }, 160);
+        }, 320);
       }
     };
 
