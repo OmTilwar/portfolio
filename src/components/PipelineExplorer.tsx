@@ -19,10 +19,10 @@ export function PipelineExplorer({ onOpenProject }: PipelineExplorerProps) {
     <section id="pipeline" className="section">
       <div className="container">
         <div className="section-header">
-          <div>
-            <span className="section-kicker">Interactive Walkthrough</span>
-            <h2 className="section-title">Inside the 10M-record pipeline</h2>
-          </div>
+          <h2 className="hof-heading">
+            <span className="hof-heading-sans">PIPELINE</span>
+            <span className="hof-heading-serif">10M-RECORD ENGINE</span>
+          </h2>
           <p className="section-desc">
             Step through the five stages that matched 9.97M noisy records to 1.73M entities for
             the Amazon ML Challenge 2026. Click any stage to inspect the numbers behind it.

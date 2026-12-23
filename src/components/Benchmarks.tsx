@@ -23,10 +23,10 @@ export function Benchmarks() {
     <section id="benchmarks" className="section">
       <div className="container">
         <div className="section-header">
-          <div>
-            <span className="section-kicker">Interactive Benchmark Lab</span>
-            <h2 className="section-title">How the numbers moved</h2>
-          </div>
+          <h2 className="hof-heading">
+            <span className="hof-heading-sans">BENCHMARKS</span>
+            <span className="hof-heading-serif">PROVEN NUMBERS</span>
+          </h2>
           <p className="section-desc">
             Switch metrics below to inspect saved evaluation splits — including the honest
             calibration-drift negative result where probabilities went over-confident over time.

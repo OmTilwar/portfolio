@@ -36,6 +36,7 @@ import { NavaaArchToggle } from './components/NavaaArchToggle';
 import { Benchmarks } from './components/Benchmarks';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { CommandPalette } from './components/CommandPalette';
+import { ProjectVisual } from './components/ProjectVisual';
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
@@ -375,10 +376,10 @@ export default function App() {
           <section id="experience" className="section">
             <div className="container">
               <div className="section-header">
-                <div>
-                  <span className="section-kicker">Experience</span>
-                  <h2 className="section-title">Where I&rsquo;ve shipped</h2>
-                </div>
+                <h2 className="hof-heading">
+                  <span className="hof-heading-sans">EXPERIENCE</span>
+                  <span className="hof-heading-serif">WHERE I&rsquo;VE SHIPPED</span>
+                </h2>
                 <p className="section-desc">
                   Recent freelance LLM engineering and applied computer-vision research. Toggle
                   the Navaa architecture diff to compare before and after the November rebuild.
@@ -459,13 +460,13 @@ export default function App() {
           <section id="work" className="section">
             <div className="container">
               <div className="section-header">
-                <div>
-                  <span className="section-kicker">Selected Work</span>
-                  <h2 className="section-title">Projects, with the receipts</h2>
-                </div>
+                <h2 className="hof-heading">
+                  <span className="hof-heading-sans">PROJECTS</span>
+                  <span className="hof-heading-serif">HALL OF FAME</span>
+                </h2>
                 <p className="section-desc">
-                  Click any row to open its case-study drawer. Use <kbd className="inline-kbd">←</kbd>{' '}
-                  <kbd className="inline-kbd">→</kbd> inside the drawer to flip through all 13 repos.
+                  Every shipped system paired with its headline measurement. Click any tile to
+                  open the full architecture, verification status, and honest caveats.
                 </p>
               </div>
 
@@ -494,64 +495,50 @@ export default function App() {
                 })}
               </div>
 
-              <motion.div layout className="showcase-grid">
+              {/* Staggered 4-column museum grid matching landonorris.com Helmets Hall of Fame */}
+              <motion.div layout className="hof-grid">
                 <AnimatePresence mode="popLayout">
                   {filteredFeatured.map((project, idx) => {
-                    const num = String(idx + 1).padStart(2, '0');
-                    const isFlagship = idx === 0 && activeCategory === 'All';
+                    const staggered = idx % 2 === 1;
                     return (
                       <motion.button
                         key={project.id}
                         type="button"
                         layout
-                        initial={{ opacity: 0, y: 16 }}
+                        data-cursor="OPEN"
+                        initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.97 }}
-                        viewport={{ once: true, amount: 0.12 }}
-                        transition={{ duration: 0.3, delay: idx * 0.04, ease: EASE_OUT }}
-                        className={`showcase-card spotlight-surface ${isFlagship ? 'showcase-wide' : ''}`}
-                        onMouseMove={handleSpotlightMove}
+                        exit={{ opacity: 0, scale: 0.96 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE_OUT }}
+                        className={`hof-card ${staggered ? 'hof-card-offset' : ''}`}
                         onClick={() => setSelectedProject(project)}
                       >
-                        <span className="showcase-ghost-num" aria-hidden="true">
-                          {num}
-                        </span>
-                        <div className="showcase-top">
-                          <span className="showcase-index mono">
-                            {num} / {project.year}
-                          </span>
-                          <span className="showcase-sub">{project.shortTitle}</span>
-                        </div>
+                        <div className="hof-card-frame">
+                          <div className="hof-card-inner">
+                            <div className="hof-card-top mono">
+                              <span>{String(idx + 1).padStart(2, '0')}</span>
+                              <span>{project.shortTitle}</span>
+                            </div>
 
-                        <div className="showcase-body">
-                          <div className="showcase-info">
-                            <h3 className="showcase-name">{project.name}</h3>
-                            <p className="showcase-tagline">{project.tagline}</p>
-                            <div className="ledger-tags">
-                              {project.stack.slice(0, isFlagship ? 6 : 4).map((tech) => (
-                                <span key={tech} className="tag">
-                                  {tech}
-                                </span>
-                              ))}
+                            <div className="hof-card-center">
+                              <ProjectVisual id={project.id} />
+                              <div className="hof-card-metric">
+                                <strong>{project.headlineMetric}</strong>
+                                <span>{project.headlineUnit}</span>
+                              </div>
+                            </div>
+
+                            <div className="hof-card-hover-hint mono">
+                              OPEN RECEIPTS <ArrowUpRight size={12} />
                             </div>
                           </div>
 
-                          <div className="showcase-metric-block">
-                            <div className="metric-head">
-                              <span className="metric-value mark">{project.headlineMetric}</span>
-                              <span className="metric-unit">{project.headlineUnit}</span>
-                            </div>
-                            <div className="metric-context">{project.headlineContext}</div>
-                            <p className="metric-evidence">{project.evidenceSummary}</p>
+                          {/* Exact bottom-right stepped cutout label (matches "Season 2025") */}
+                          <div className="hof-card-notch">
+                            <span className="hof-notch-name">{project.name}</span>
+                            <span className="hof-notch-year mono">{project.year}</span>
                           </div>
-                        </div>
-
-                        <div className="showcase-foot">
-                          <span className="ledger-action">
-                            Open receipts &amp; caveats{' '}
-                            <ArrowRight size={13} className="ledger-arrow" />
-                          </span>
-                          <ArrowUpRight size={15} className="archive-arrow" />
                         </div>
                       </motion.button>
                     );
@@ -568,10 +555,10 @@ export default function App() {
           <section className="section">
             <div className="container">
               <div className="section-header">
-                <div>
-                  <span className="section-kicker">Archive</span>
-                  <h2 className="section-title">Also built</h2>
-                </div>
+                <h2 className="hof-heading">
+                  <span className="hof-heading-sans">ARCHIVE</span>
+                  <span className="hof-heading-serif">ALSO BUILT</span>
+                </h2>
                 <p className="section-desc">
                   Robotics drivers, generative photography, SQL forecasting, speech ETL, and VLM
                   evaluation tools on public GitHub.
@@ -618,10 +605,10 @@ export default function App() {
           <section id="recognition" className="section">
             <div className="container">
               <div className="section-header">
-                <div>
-                  <span className="section-kicker">Recognition &amp; Open Source</span>
-                  <h2 className="section-title">Papers, competitions &amp; PRs</h2>
-                </div>
+                <h2 className="hof-heading">
+                  <span className="hof-heading-sans">RECOGNITION</span>
+                  <span className="hof-heading-serif">PAPERS &amp; PRs</span>
+                </h2>
               </div>
 
               <div className="rec-list">
@@ -662,10 +649,10 @@ export default function App() {
           <section id="skills" className="section">
             <div className="container">
               <div className="section-header">
-                <div>
-                  <span className="section-kicker">Toolkit</span>
-                  <h2 className="section-title">What I actually build with</h2>
-                </div>
+                <h2 className="hof-heading">
+                  <span className="hof-heading-sans">TOOLKIT</span>
+                  <span className="hof-heading-serif">WHAT I BUILD WITH</span>
+                </h2>
                 <p className="section-desc">
                   Tools I&rsquo;ve shipped projects or PRs in. Exposure-only technologies are
                   listed separately below.
@@ -698,10 +685,10 @@ export default function App() {
           <section className="section">
             <div className="container">
               <div className="section-header">
-                <div>
-                  <span className="section-kicker">Education</span>
-                  <h2 className="section-title">Academic background</h2>
-                </div>
+                <h2 className="hof-heading">
+                  <span className="hof-heading-sans">EDUCATION</span>
+                  <span className="hof-heading-serif">ACADEMIC RECORD</span>
+                </h2>
               </div>
 
               <div className="edu-card spotlight-surface" onMouseMove={handleSpotlightMove}>

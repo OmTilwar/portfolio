@@ -3941,3 +3941,253 @@ html.lenis body {
     justify-content: center;
   }
 }
+
+/* ══════════════════════════════════════════════════════════
+   v13 — Helmets / Hall of Fame Staggered Museum Grid
+   (Two-line SANS / SERIF headings, staggered 4-col gallery,
+    stepped bottom-right cutout tabs, bespoke SVG visuals)
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Two-line stacked section heading lockup ────────────── */
+.hof-heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.hof-heading-sans {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(32px, 4.4vw, 56px);
+  color: #f4f4ed;
+  text-transform: uppercase;
+}
+
+.hof-heading-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.8vw, 62px);
+  color: #b2c73a;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ── Staggered 4-column Hall of Fame grid ───────────────── */
+.hof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 56px;
+}
+
+.hof-card {
+  border: none;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  display: block;
+}
+
+.hof-card-offset {
+  margin-top: 56px;
+}
+
+.hof-card-frame {
+  position: relative;
+  background: #1d2018;
+  border: 1px solid #434a38;
+  transition:
+    border-color 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.hof-card:hover .hof-card-frame {
+  border-color: #d2ff00;
+  background: #22261c;
+  transform: translateY(-4px);
+}
+
+.hof-card-inner {
+  min-height: 310px;
+  padding: 18px 18px 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hof-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #939887;
+  text-transform: uppercase;
+}
+
+.hof-card-top span:first-child {
+  color: #b2c73a;
+  font-weight: 600;
+}
+
+.hof-card-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0 8px;
+}
+
+.hof-svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hof-card:hover .hof-svg {
+  transform: scale(1.06);
+}
+
+.hof-card-metric {
+  text-align: center;
+}
+
+.hof-card-metric strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f4f4ed;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.18s ease;
+}
+
+.hof-card:hover .hof-card-metric strong {
+  color: #d2ff00;
+}
+
+.hof-card-metric span {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #939887;
+  letter-spacing: 0.04em;
+}
+
+.hof-card-hover-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #d2ff00;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.hof-card:hover .hof-card-hover-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Signature bottom-right stepped cutout label (exact Helmets Hall of Fame notch) */
+.hof-card-notch {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px 6px 26px;
+  background: var(--bg);
+  border-top: 1px solid #434a38;
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+  max-width: 88%;
+  transition: border-color 0.2s ease;
+}
+
+.hof-card:hover .hof-card-notch {
+  border-top-color: #d2ff00;
+}
+
+.hof-card-notch::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 19px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom right,
+    #434a38 0%,
+    #434a38 50%,
+    transparent 50%
+  );
+  pointer-events: none;
+  transition: background 0.2s ease;
+}
+
+.hof-card:hover .hof-card-notch::before {
+  background: linear-gradient(
+    to bottom right,
+    #d2ff00 0%,
+    #d2ff00 50%,
+    transparent 50%
+  );
+}
+
+.hof-notch-name {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #f4f4ed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hof-notch-year {
+  font-size: 11px;
+  font-weight: 600;
+  color: #d2ff00;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .hof-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding-bottom: 36px;
+  }
+
+  .hof-card-offset {
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hof-grid {
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
+
+  .hof-card-offset {
+    margin-top: 0;
+  }
+
+  .hof-card-inner {
+    min-height: 260px;
+  }
+}
