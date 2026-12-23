@@ -43,6 +43,7 @@ export function FullMenu({ open, onClose, onNavigate }: FullMenuProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Full navigation menu"
+          data-lenis-prevent
           initial={{ clipPath: 'inset(0 0 100% 0)' }}
           animate={{ clipPath: 'inset(0 0 0% 0)' }}
           exit={{ clipPath: 'inset(0 0 100% 0)' }}

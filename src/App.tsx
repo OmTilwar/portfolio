@@ -101,6 +101,17 @@ export default function App() {
     };
   }, []);
 
+  // Pause Lenis smooth scrolling whenever any overlay/drawer/menu is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (selectedProject || commandOpen || menuOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [selectedProject, commandOpen, menuOpen]);
+
   // Lando-inspired subtle keyboard easter egg: type "receipts"
   useEffect(() => {
     let buffer = '';
@@ -125,6 +136,7 @@ export default function App() {
     const target = document.querySelector(href) as HTMLElement | null;
     if (!target) return;
     if (lenisRef.current) {
+      lenisRef.current.start();
       lenisRef.current.scrollTo(target, { offset: -64 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });

@@ -73,6 +73,7 @@ export function LoaderScreen({ onComplete }: LoaderScreenProps) {
           className="ln-loader"
           role="status"
           aria-label="Loading portfolio"
+          data-lenis-prevent
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}

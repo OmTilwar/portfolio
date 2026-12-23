@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -25,9 +25,14 @@ export function ProjectDrawer({
   onSelectProject,
   onCopy,
 }: ProjectDrawerProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
   const currentIndex = project
     ? allProjects.findIndex((p) => p.id === project.id)
     : -1;
+
+  useEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [project?.id]);
 
   const navigate = (delta: number) => {
     if (currentIndex === -1 || allProjects.length === 0) return;
@@ -68,6 +73,7 @@ export function ProjectDrawer({
           role="dialog"
           aria-modal="true"
           aria-labelledby="drawer-project-title"
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -75,7 +81,9 @@ export function ProjectDrawer({
           onClick={onClose}
         >
           <motion.div
+            ref={panelRef}
             className="drawer-panel"
+            data-lenis-prevent
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}

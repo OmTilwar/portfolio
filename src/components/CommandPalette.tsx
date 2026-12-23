@@ -71,6 +71,7 @@ export function CommandPalette({
       {open && (
         <motion.div
           className="cmdk-backdrop"
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -95,7 +96,7 @@ export function CommandPalette({
                 <kbd className="cmdk-esc">ESC</kbd>
               </div>
 
-              <Command.List className="cmdk-list">
+              <Command.List className="cmdk-list" data-lenis-prevent>
                 <Command.Empty className="cmdk-empty">No matching items found.</Command.Empty>
 
                 <Command.Group heading="Quick actions">
