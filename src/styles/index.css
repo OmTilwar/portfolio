@@ -324,6 +324,10 @@ body::before {
   gap: 10px;
 }
 
+.hero-actions .btn {
+  white-space: nowrap;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

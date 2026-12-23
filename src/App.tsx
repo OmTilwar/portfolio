@@ -137,13 +137,6 @@ export default function App() {
                     See selected work
                     <ArrowRight size={15} />
                   </a>
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => setCommandOpen(true)}
-                  >
-                    Quick jump <kbd className="inline-kbd">⌘K</kbd>
-                  </button>
                   <a
                     href={PROFILE.github}
                     target="_blank"
