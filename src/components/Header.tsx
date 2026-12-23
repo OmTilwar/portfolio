@@ -63,9 +63,9 @@ export function Header({ onOpenCommand, onOpenMenu }: HeaderProps) {
         <a href="#top" className="brand">
           <svg
             className="brand-mark"
-            width="20"
-            height="20"
-            viewBox="0 0 256 256"
+            width="28"
+            height="28"
+            viewBox="36 36 184 184"
             aria-hidden="true"
           >
             <path
