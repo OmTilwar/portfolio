@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Menu, Moon, Search, Sun } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenCommand: () => void;
+  onOpenMenu: () => void;
 }
 
 const NAV_ITEMS = [
@@ -18,8 +19,7 @@ const NAV_ITEMS = [
   { href: '#skills', label: 'Skills' },
 ];
 
-export function Header({ theme, onToggleTheme, onOpenCommand }: HeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
+export function Header({ theme, onToggleTheme, onOpenCommand, onOpenMenu }: HeaderProps) {
   const [activeId, setActiveId] = useState<string>('');
   const { scrollYProgress } = useScroll();
   const progressScale = useSpring(scrollYProgress, {
@@ -53,7 +53,7 @@ export function Header({ theme, onToggleTheme, onOpenCommand }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#top" className="brand" onClick={() => setMenuOpen(false)}>
+        <a href="#top" className="brand">
           <svg
             className="brand-mark"
             width="20"
@@ -124,12 +124,13 @@ export function Header({ theme, onToggleTheme, onOpenCommand }: HeaderProps) {
 
           <button
             type="button"
-            className="icon-btn mobile-menu-btn"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
+            className="menu-pill"
+            onClick={onOpenMenu}
+            aria-label="Open full navigation menu"
+            data-cursor="INDEX"
           >
-            {menuOpen ? <X size={16} /> : <Menu size={16} />}
+            <Menu size={14} />
+            <span>MENU</span>
           </button>
         </div>
       </div>
@@ -140,22 +141,6 @@ export function Header({ theme, onToggleTheme, onOpenCommand }: HeaderProps) {
         style={{ scaleX: progressScale }}
         aria-hidden="true"
       />
-
-      <div className={`mobile-nav ${menuOpen ? 'open' : ''}`}>
-        {NAV_ITEMS.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="nav-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            {item.label}
-          </a>
-        ))}
-        <a href="#contact" className="nav-link" onClick={() => setMenuOpen(false)}>
-          Contact
-        </a>
-      </div>
     </header>
   );
 }

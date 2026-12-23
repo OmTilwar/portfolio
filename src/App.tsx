@@ -1,4 +1,4 @@
-import { type MouseEvent, useEffect, useMemo, useState } from 'react';
+import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Lenis from 'lenis';
 import {
@@ -26,8 +26,11 @@ import {
 } from './data/portfolio';
 import { Header } from './components/Header';
 import { LoaderScreen } from './components/LoaderScreen';
+import { CustomCursor } from './components/CustomCursor';
+import { FullMenu } from './components/FullMenu';
 import { TopoBackdrop } from './components/TopoBackdrop';
 import { KineticMarquee } from './components/KineticMarquee';
+import { KineticStatement } from './components/KineticStatement';
 import { Magnetic } from './components/Magnetic';
 import { LiveClock } from './components/LiveClock';
 import { PipelineExplorer } from './components/PipelineExplorer';
@@ -56,7 +59,10 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [heroReceiptIdx, setHeroReceiptIdx] = useState(0);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [easterEggFlash, setEasterEggFlash] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
 
   const allProjects = useMemo(
     () => [...FEATURED_PROJECTS, ...ARCHIVE_PROJECTS],
@@ -80,6 +86,7 @@ export default function App() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
     let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -103,8 +110,39 @@ export default function App() {
       cancelAnimationFrame(rafId);
       document.removeEventListener('click', onAnchorClick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // Lando-inspired subtle keyboard easter egg: type "receipts"
+  useEffect(() => {
+    let buffer = '';
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey) return;
+      if (e.key.length !== 1) return;
+      buffer = (buffer + e.key.toLowerCase()).slice(-8);
+      if (buffer === 'receipts') {
+        buffer = '';
+        setEasterEggFlash(true);
+        setToast('RECEIPTS MODE · EVERY NUMBER VERIFIED');
+        window.setTimeout(() => setEasterEggFlash(false), 1200);
+        window.setTimeout(() => setToast(null), 2600);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const scrollToSection = (href: string) => {
+    const target = document.querySelector(href) as HTMLElement | null;
+    if (!target) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -64 });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const showToast = (message: string) => {
     setToast(message);
@@ -145,11 +183,27 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LoaderScreen />
+      <CustomCursor />
+      <FullMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onNavigate={scrollToSection}
+      />
+
+      {/* Subtle corner HUD brackets (motorsport telemetry framing) */}
+      <div className={`hud-frame ${easterEggFlash ? 'hud-flash' : ''}`} aria-hidden="true">
+        <span className="hud-tl" />
+        <span className="hud-tr" />
+        <span className="hud-bl" />
+        <span className="hud-br" />
+      </div>
+
       <div id="top">
         <Header
           theme={theme}
           onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
           onOpenCommand={() => setCommandOpen(true)}
+          onOpenMenu={() => setMenuOpen(true)}
         />
 
         <main>
@@ -169,7 +223,7 @@ export default function App() {
 
                 <h1 className="hero-title">{PROFILE.displayName}</h1>
                 <p className="hero-subtitle">
-                  {PROFILE.role} ·{' '}
+                  ML &amp; AI <em className="editorial-italic">engineer.</em>{' '}
                   <span style={{ color: 'var(--muted)' }}>IIIT Nagpur &rsquo;27</span>
                 </p>
                 <p className="hero-bio">{PROFILE.bio}</p>
@@ -388,6 +442,9 @@ export default function App() {
 
           {/* Interactive 10M-Scale Pipeline Explorer */}
           <PipelineExplorer onOpenProject={openProjectById} />
+
+          {/* Scroll-scrubbed kinetic statement (landonorris-style opposing typography) */}
+          <KineticStatement />
 
           {/* Selected Work */}
           <section id="work" className="section">
@@ -660,6 +717,44 @@ export default function App() {
             </div>
           </section>
         </main>
+
+        {/* Full-bleed inverted acid-lime CTA banner (landonorris signature finish) */}
+        <section className="lime-cta-band">
+          <div className="container lime-cta-inner">
+            <div>
+              <span className="lime-cta-kicker mono">NEXT STEP · 2027</span>
+              <h2 className="lime-cta-title">
+                LET&rsquo;S BUILD <em className="editorial-italic">something real.</em>
+              </h2>
+            </div>
+            <div className="lime-cta-actions">
+              <Magnetic>
+                <button
+                  type="button"
+                  className="btn-carbon"
+                  data-cursor="COPY"
+                  onClick={() => handleCopy(PROFILE.email, 'Email copied to clipboard')}
+                >
+                  <Mail size={15} />
+                  {PROFILE.email}
+                </button>
+              </Magnetic>
+              <Magnetic strength={0.18}>
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-carbon-ghost"
+                  data-cursor="VIEW"
+                >
+                  <Github size={15} />
+                  GitHub
+                  <ArrowUpRight size={14} />
+                </a>
+              </Magnetic>
+            </div>
+          </div>
+        </section>
 
         {/* Footer / Contact */}
         <footer id="contact" className="footer">

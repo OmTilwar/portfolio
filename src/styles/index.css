@@ -2896,3 +2896,441 @@ html.lenis body {
     font-size: 10px;
   }
 }
+
+/* ══════════════════════════════════════════════════════════
+   v7 — Full landonorris.com UI, Typography & Motion Layer
+   (Instrument Serif italic contrast, custom cursor,
+    full-screen numbered menu, scroll-scrubbed statement,
+    HUD corner brackets, inverted acid-lime CTA band)
+   ══════════════════════════════════════════════════════════ */
+
+.editorial-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.18em;
+  letter-spacing: -0.01em;
+}
+
+.hero-subtitle .editorial-italic {
+  color: var(--accent);
+}
+
+[data-theme='dark'] .hero-subtitle .editorial-italic {
+  color: #d2ff00;
+}
+
+/* ── Header MENU pill ───────────────────────────────────── */
+.menu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: all 0.16s ease;
+}
+
+.menu-pill:hover {
+  background: var(--mark-strong);
+  border-color: var(--mark-strong);
+  color: #111112;
+}
+
+/* ── Corner Telemetry HUD Brackets ──────────────────────── */
+.hud-frame {
+  position: fixed;
+  inset: 10px;
+  pointer-events: none;
+  z-index: 35;
+}
+
+.hud-frame span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--rule);
+  border-style: solid;
+  opacity: 0.55;
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.hud-frame.hud-flash span {
+  border-color: #d2ff00;
+  opacity: 1;
+}
+
+.hud-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.hud-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.hud-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.hud-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+/* ── Custom Spring Cursor ───────────────────────────────── */
+.ln-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 150;
+}
+
+.ln-cursor-dot,
+.ln-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ln-cursor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mark-strong);
+  transition: opacity 0.14s ease;
+}
+
+.ln-cursor-ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid var(--mark-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    opacity 0.16s ease;
+}
+
+.ln-cursor-ring.is-active {
+  width: 40px;
+  height: 40px;
+  background: rgba(210, 255, 0, 0.12);
+}
+
+.ln-cursor-ring.has-label {
+  width: 56px;
+  height: 56px;
+  background: #d2ff00;
+  border-color: #d2ff00;
+}
+
+.ln-cursor-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111112;
+}
+
+/* ── Full-Screen Numbered Menu Curtain ──────────────────── */
+.ln-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #111112;
+  color: #f2f3ee;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 0 28px;
+  overflow: hidden;
+}
+
+.ln-menu-top,
+.ln-menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.ln-menu-kicker {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: #8e918a;
+}
+
+.ln-menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #2b2b2f;
+  background: #171719;
+  color: #f2f3ee;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  transition: all 0.16s ease;
+}
+
+.ln-menu-close:hover {
+  background: #d2ff00;
+  border-color: #d2ff00;
+  color: #111112;
+}
+
+.ln-menu-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.ln-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 4px;
+  border: none;
+  border-bottom: 1px solid #222226;
+  background: transparent;
+  color: #f2f3ee;
+  text-align: left;
+  transition: color 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ln-menu-item:hover {
+  color: #d2ff00;
+  transform: translateX(14px);
+}
+
+.ln-menu-num {
+  font-size: 13px;
+  color: #8e918a;
+  width: 28px;
+}
+
+.ln-menu-item:hover .ln-menu-num {
+  color: #d2ff00;
+}
+
+.ln-menu-label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(30px, 5.2vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.ln-menu-arrow {
+  opacity: 0;
+  transform: translate(-8px, 4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ln-menu-item:hover .ln-menu-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.ln-menu-socials {
+  display: flex;
+  gap: 18px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+}
+
+.ln-menu-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #c7c9c2;
+  transition: color 0.15s ease;
+}
+
+.ln-menu-socials a:hover {
+  color: #d2ff00;
+}
+
+.ln-menu-ghost {
+  position: absolute;
+  right: -140px;
+  bottom: -140px;
+  width: 560px;
+  height: 560px;
+  color: #f2f3ee;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* ── Scroll-Scrubbed Kinetic Statement Band ─────────────── */
+.kinetic-band {
+  width: 100%;
+  overflow: hidden;
+  padding: 46px 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  user-select: none;
+}
+
+.kinetic-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: max-content;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(44px, 7.2vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  will-change: transform;
+}
+
+.kinetic-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  color: #d2ff00;
+}
+
+[data-theme='light'] .kinetic-italic {
+  color: #111112;
+  background: #d2ff00;
+  padding: 0 12px;
+}
+
+.kinetic-row-outline {
+  margin-top: 8px;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--rule-strong);
+  opacity: 0.52;
+}
+
+.kinetic-sep {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--mark-strong);
+  flex-shrink: 0;
+}
+
+/* ── Full-Bleed Inverted Acid-Lime CTA Band ─────────────── */
+.lime-cta-band {
+  width: 100%;
+  background: #d2ff00;
+  color: #111112;
+  padding: 58px 0;
+  border-top: 1px solid #111112;
+  border-bottom: 1px solid #111112;
+}
+
+.lime-cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.lime-cta-kicker {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+  margin-bottom: 8px;
+}
+
+.lime-cta-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #111112;
+}
+
+.lime-cta-title .editorial-italic {
+  color: #111112;
+}
+
+.lime-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-carbon,
+.btn-carbon-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-carbon {
+  background: #111112;
+  color: #f2f3ee;
+  border: 1.5px solid #111112;
+}
+
+.btn-carbon:hover {
+  transform: translateY(-2px);
+  background: #232326;
+}
+
+.btn-carbon-ghost {
+  background: transparent;
+  color: #111112;
+  border: 1.5px solid #111112;
+}
+
+.btn-carbon-ghost:hover {
+  transform: translateY(-2px);
+  background: #111112;
+  color: #d2ff00;
+}
+
+/* Mobile & touch adjustments */
+@media (max-width: 860px) {
+  .hud-frame {
+    inset: 6px;
+  }
+
+  .hud-frame span {
+    width: 10px;
+    height: 10px;
+  }
+
+  .ln-menu-socials {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ln-cursor-layer {
+    display: none;
+  }
+}
