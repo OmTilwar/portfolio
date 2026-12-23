@@ -18,8 +18,8 @@
 :root {
   /* Dark-only theme — exact landonorris.com olive-charcoal + two-tier lime palette */
   --bg: #282c20;
-  --surface: #2f3426;
-  --surface-alt: #383e2e;
+  --surface: #1d2018;
+  --surface-alt: #24281e;
   --ink: #dde1d2;
   --ink-soft: #c0c5b4;
   --muted: #939887;
@@ -4190,4 +4190,105 @@ html.lenis body {
   .hof-card-inner {
     min-height: 260px;
   }
+}
+
+/* ══════════════════════════════════════════════════════════
+   v14 — Unified Hall of Fame Card Palette & Bottom-Right Shape
+   Every card across Hero, Experience, Pipeline, Benchmarks,
+   Archive, Education, and Command Palette shares the exact
+   #1d2018 deep olive-black frame + bottom-right diagonal cut.
+   ══════════════════════════════════════════════════════════ */
+
+.hero-receipt,
+.exp-card,
+.pipeline-shell,
+.chart-card,
+.archive-card,
+.edu-card,
+.cmdk-shell {
+  background: #1d2018;
+  border: 1px solid #434a38;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  position: relative;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-receipt {
+  border-left: 3px solid #d2ff00;
+}
+
+.hero-receipt:hover,
+.exp-card:hover,
+.pipeline-shell:hover,
+.chart-card:hover,
+.archive-card:hover,
+.edu-card:hover {
+  background: #22261c;
+  border-color: #d2ff00;
+}
+
+/* Move bevel hairline from top-right to exact bottom-right cut */
+.hero-receipt::before,
+.exp-card::before,
+.pipeline-shell::before,
+.chart-card::before,
+.archive-card::before,
+.edu-card::before {
+  top: auto;
+  bottom: 0;
+  right: 0;
+  width: 23px;
+  height: 23px;
+  background: linear-gradient(315deg, #434a38 50%, transparent 50%);
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.hero-receipt:hover::before,
+.exp-card:hover::before,
+.pipeline-shell:hover::before,
+.chart-card:hover::before,
+.archive-card:hover::before,
+.edu-card:hover::before {
+  background: linear-gradient(315deg, #d2ff00 50%, transparent 50%);
+}
+
+/* Archive card subtle matching 18px bottom-right cut */
+.archive-card {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.archive-card::before {
+  width: 19px;
+  height: 19px;
+}
+
+/* Inner widgets nested cleanly inside #1d2018 cards */
+.arch-widget,
+.pipeline-stage-stat-card,
+.receipt-item,
+.familiar-box,
+.drawer-hero-metric,
+.drawer-nav-btn,
+.contact-link {
+  background: #181b14;
+  border-color: #434a38;
+}
+
+.arch-node,
+.arch-stat,
+.gain-row,
+.pipeline-why {
+  background: #22261c;
+  border-color: #434a38;
+}
+
+.ln-menu-close {
+  background: #1d2018;
+  border-color: #434a38;
 }
