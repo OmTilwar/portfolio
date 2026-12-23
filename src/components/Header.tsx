@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, Search } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { OmSignature } from './OmSignature';
 
 interface HeaderProps {
   onOpenCommand: () => void;
@@ -81,7 +81,7 @@ export function Header({ onOpenCommand, onOpenMenu }: HeaderProps) {
               rx="7"
             />
           </svg>
-          <span>{PROFILE.displayName}</span>
+          <OmSignature className="brand-signature" strokeWidth={11} />
         </a>
 
         <nav className="nav" aria-label="Primary">

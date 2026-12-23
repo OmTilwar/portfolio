@@ -33,6 +33,7 @@ import { KineticMarquee } from './components/KineticMarquee';
 import { KineticStatement } from './components/KineticStatement';
 import { Magnetic } from './components/Magnetic';
 import { LiveClock } from './components/LiveClock';
+import { OmSignature } from './components/OmSignature';
 import { PipelineExplorer } from './components/PipelineExplorer';
 import { NavaaArchToggle } from './components/NavaaArchToggle';
 import { Benchmarks } from './components/Benchmarks';
@@ -849,16 +850,13 @@ export default function App() {
               </span>
             </div>
 
-            <motion.div
-              className="footer-wordmark"
-              aria-hidden="true"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, ease: EASE_OUT }}
-            >
-              OM TILWAR
-            </motion.div>
+            <div className="footer-signature-wrap">
+              <OmSignature
+                className="footer-signature"
+                animateDraw
+                strokeWidth={9.5}
+              />
+            </div>
           </div>
         </footer>
 

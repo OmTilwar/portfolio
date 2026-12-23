@@ -3469,3 +3469,31 @@ html.lenis body {
 .archive-card::after {
   border-radius: 0;
 }
+
+/* ── Hand-drawn Lando-style Om Tilwar Signature ─────────── */
+.brand-signature {
+  height: 30px;
+  width: auto;
+  display: block;
+  color: var(--ink);
+  transition: color 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand:hover .brand-signature {
+  color: var(--mark-strong);
+  transform: translateX(2px);
+}
+
+.footer-signature-wrap {
+  margin-top: 34px;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 8px;
+}
+
+.footer-signature {
+  width: min(620px, 92vw);
+  height: auto;
+  color: var(--mark-strong);
+  display: block;
+}
