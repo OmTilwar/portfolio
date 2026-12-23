@@ -1,5 +1,6 @@
 import { type MouseEvent, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import Lenis from 'lenis';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,6 +25,10 @@ import {
   type ProjectCategory,
 } from './data/portfolio';
 import { Header } from './components/Header';
+import { TopoBackdrop } from './components/TopoBackdrop';
+import { KineticMarquee } from './components/KineticMarquee';
+import { Magnetic } from './components/Magnetic';
+import { LiveClock } from './components/LiveClock';
 import { PipelineExplorer } from './components/PipelineExplorer';
 import { NavaaArchToggle } from './components/NavaaArchToggle';
 import { Benchmarks } from './components/Benchmarks';
@@ -65,6 +70,40 @@ export default function App() {
       // ignore storage restrictions
     }
   }, [theme]);
+
+  // Lenis smooth momentum scrolling (like landonorris.com), respecting reduced motion
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    const onAnchorClick = (e: Event) => {
+      const anchor = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target as HTMLElement, { offset: -64 });
+    };
+    document.addEventListener('click', onAnchorClick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      document.removeEventListener('click', onAnchorClick);
+      lenis.destroy();
+    };
+  }, []);
 
   const showToast = (message: string) => {
     setToast(message);
@@ -114,11 +153,12 @@ export default function App() {
         <main>
           {/* Hero */}
           <section className="hero">
-            <div className="container hero-grid">
+            <TopoBackdrop />
+            <div className="container hero-grid hero-foreground">
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: EASE_OUT }}
+                transition={{ duration: 0.6, ease: EASE_OUT }}
               >
                 <div className="eyebrow">
                   <span className="status-pulse" aria-hidden="true" />
@@ -133,37 +173,45 @@ export default function App() {
                 <p className="hero-bio">{PROFILE.bio}</p>
 
                 <div className="hero-actions">
-                  <a href="#work" className="btn btn-primary">
-                    See selected work
-                    <ArrowRight size={15} />
-                  </a>
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn"
-                  >
-                    <Github size={15} />
-                    GitHub
-                  </a>
-                  <a
-                    href={PROFILE.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn"
-                  >
-                    <Linkedin size={15} />
-                    LinkedIn
-                  </a>
-                  <a
-                    href={PROFILE.ieee}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn"
-                  >
-                    <BookOpen size={15} />
-                    IEEE Paper
-                  </a>
+                  <Magnetic>
+                    <a href="#work" className="btn btn-primary">
+                      See selected work
+                      <ArrowRight size={15} />
+                    </a>
+                  </Magnetic>
+                  <Magnetic strength={0.18}>
+                    <a
+                      href={PROFILE.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn"
+                    >
+                      <Github size={15} />
+                      GitHub
+                    </a>
+                  </Magnetic>
+                  <Magnetic strength={0.18}>
+                    <a
+                      href={PROFILE.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn"
+                    >
+                      <Linkedin size={15} />
+                      LinkedIn
+                    </a>
+                  </Magnetic>
+                  <Magnetic strength={0.18}>
+                    <a
+                      href={PROFILE.ieee}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn"
+                    >
+                      <BookOpen size={15} />
+                      IEEE Paper
+                    </a>
+                  </Magnetic>
                 </div>
               </motion.div>
 
@@ -251,6 +299,9 @@ export default function App() {
               </motion.aside>
             </div>
           </section>
+
+          {/* Velocity-reactive telemetry marquee (Lando-inspired pacing band) */}
+          <KineticMarquee />
 
           {/* Experience */}
           <section id="experience" className="section">
@@ -375,50 +426,68 @@ export default function App() {
                 })}
               </div>
 
-              <motion.div layout className="ledger">
+              <motion.div layout className="showcase-grid">
                 <AnimatePresence mode="popLayout">
-                  {filteredFeatured.map((project) => (
-                    <motion.button
-                      key={project.id}
-                      type="button"
-                      layout
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.22, ease: EASE_OUT }}
-                      className="ledger-row spotlight-surface"
-                      onMouseMove={handleSpotlightMove}
-                      onClick={() => setSelectedProject(project)}
-                    >
-                      <div className="ledger-left">
-                        <div className="ledger-title-line">
-                          <h3 className="ledger-name">{project.name}</h3>
-                          <span className="ledger-subtitle">{project.shortTitle}</span>
-                        </div>
-                        <p className="ledger-tagline">{project.tagline}</p>
-                        <div className="ledger-tags">
-                          {project.stack.slice(0, 6).map((tech) => (
-                            <span key={tech} className="tag">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="ledger-right">
-                        <div className="metric-head">
-                          <span className="metric-value mark">{project.headlineMetric}</span>
-                          <span className="metric-unit">{project.headlineUnit}</span>
-                        </div>
-                        <div className="metric-context">{project.headlineContext}</div>
-                        <p className="metric-evidence">{project.evidenceSummary}</p>
-                        <span className="ledger-action">
-                          Read architecture &amp; caveats{' '}
-                          <ArrowRight size={13} className="ledger-arrow" />
+                  {filteredFeatured.map((project, idx) => {
+                    const num = String(idx + 1).padStart(2, '0');
+                    const isFlagship = idx === 0 && activeCategory === 'All';
+                    return (
+                      <motion.button
+                        key={project.id}
+                        type="button"
+                        layout
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.97 }}
+                        viewport={{ once: true, amount: 0.12 }}
+                        transition={{ duration: 0.3, delay: idx * 0.04, ease: EASE_OUT }}
+                        className={`showcase-card spotlight-surface ${isFlagship ? 'showcase-wide' : ''}`}
+                        onMouseMove={handleSpotlightMove}
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        <span className="showcase-ghost-num" aria-hidden="true">
+                          {num}
                         </span>
-                      </div>
-                    </motion.button>
-                  ))}
+                        <div className="showcase-top">
+                          <span className="showcase-index mono">
+                            {num} / {project.year}
+                          </span>
+                          <span className="showcase-sub">{project.shortTitle}</span>
+                        </div>
+
+                        <div className="showcase-body">
+                          <div className="showcase-info">
+                            <h3 className="showcase-name">{project.name}</h3>
+                            <p className="showcase-tagline">{project.tagline}</p>
+                            <div className="ledger-tags">
+                              {project.stack.slice(0, isFlagship ? 6 : 4).map((tech) => (
+                                <span key={tech} className="tag">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="showcase-metric-block">
+                            <div className="metric-head">
+                              <span className="metric-value mark">{project.headlineMetric}</span>
+                              <span className="metric-unit">{project.headlineUnit}</span>
+                            </div>
+                            <div className="metric-context">{project.headlineContext}</div>
+                            <p className="metric-evidence">{project.evidenceSummary}</p>
+                          </div>
+                        </div>
+
+                        <div className="showcase-foot">
+                          <span className="ledger-action">
+                            Open receipts &amp; caveats{' '}
+                            <ArrowRight size={13} className="ledger-arrow" />
+                          </span>
+                          <ArrowUpRight size={15} className="archive-arrow" />
+                        </div>
+                      </motion.button>
+                    );
+                  })}
                 </AnimatePresence>
               </motion.div>
             </div>
@@ -665,12 +734,23 @@ export default function App() {
             </div>
 
             <div className="footer-bottom">
-              <span>{PROFILE.name} · IIIT Nagpur</span>
+              <LiveClock />
               <span>
                 Press <kbd className="inline-kbd">⌘K</kbd> anywhere to jump · Every number links
                 to its receipt.
               </span>
             </div>
+
+            <motion.div
+              className="footer-wordmark"
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: EASE_OUT }}
+            >
+              OM TILWAR
+            </motion.div>
           </div>
         </footer>
 

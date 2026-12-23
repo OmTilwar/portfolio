@@ -1617,8 +1617,8 @@ body::before {
   opacity: 1;
 }
 
-/* Ensure card text stays cleanly above spotlight */
-.spotlight-surface > * {
+/* Ensure card text stays cleanly above spotlight (preserve absolute watermarks) */
+.spotlight-surface > :not(.showcase-ghost-num) {
   position: relative;
   z-index: 1;
 }
@@ -2399,5 +2399,349 @@ body::before {
   .drawer-nav-btn.align-right {
     justify-content: flex-start;
     text-align: left;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   v4 — Lando-Inspired Kinetic Editorial Layer
+   (Topographic contours, velocity marquee, chamfered archive,
+    Lenis smooth scroll, live clock & monumental wordmark)
+   ══════════════════════════════════════════════════════════ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ── Topographic Hero Backdrop + Rotating Ghost Dial ────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: none;
+  padding: 84px 0 72px;
+}
+
+.hero-foreground {
+  position: relative;
+  z-index: 2;
+}
+
+.topo-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.topo-svg {
+  position: absolute;
+  inset: -40px -20px 0;
+  width: calc(100% + 40px);
+  height: calc(100% + 60px);
+  stroke: var(--rule);
+  stroke-width: 1;
+  opacity: 0.72;
+}
+
+[data-theme='dark'] .topo-svg {
+  stroke: var(--rule);
+  opacity: 0.55;
+}
+
+.hero-ghost-ring {
+  position: absolute;
+  right: -120px;
+  top: -110px;
+  width: 520px;
+  height: 520px;
+  color: var(--ink);
+  opacity: 0.032;
+}
+
+[data-theme='dark'] .hero-ghost-ring {
+  color: var(--ink);
+  opacity: 0.04;
+}
+
+/* ── Kinetic Velocity-Reactive Marquee Band ─────────────── */
+.marquee-band {
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--bg);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 15px 0;
+  user-select: none;
+}
+
+[data-theme='dark'] .marquee-band {
+  background: #0b0b0a;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--mark-strong);
+  flex-shrink: 0;
+}
+
+/* ── Chamfered / Notched Showcase Archive Grid ──────────── */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  width: 100%;
+  padding: 26px 26px 22px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  box-shadow: inset 0 2px 0 transparent;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease,
+    box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.showcase-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 31px;
+  height: 31px;
+  background: linear-gradient(225deg, var(--rule) 50%, transparent 50%);
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.18s ease;
+}
+
+.showcase-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink);
+  box-shadow: inset 0 3px 0 var(--mark-strong);
+}
+
+.showcase-card:hover::before {
+  background: linear-gradient(225deg, var(--mark-strong) 50%, transparent 50%);
+}
+
+.showcase-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.showcase-wide {
+  grid-column: 1 / -1;
+}
+
+.showcase-ghost-num {
+  position: absolute;
+  right: 22px;
+  bottom: 4px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 96px;
+  line-height: 0.9;
+  color: var(--ink);
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+}
+
+.showcase-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 16px;
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 12px;
+}
+
+.showcase-index {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.showcase-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-align: right;
+}
+
+.showcase-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+.showcase-wide .showcase-body {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.showcase-name {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.3vw, 27px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.showcase-wide .showcase-name {
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.showcase-tagline {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.showcase-metric-block {
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule);
+}
+
+.showcase-wide .showcase-metric-block {
+  padding-top: 0;
+  padding-left: 26px;
+  border-top: none;
+  border-left: 1px dashed var(--rule);
+}
+
+.showcase-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.showcase-card:hover .ledger-arrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+
+.showcase-card:hover .archive-arrow {
+  transform: translate(2px, -2px);
+  color: var(--ink);
+}
+
+/* ── Live IST Telemetry Clock & Monumental Footer Wordmark ── */
+.live-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.live-clock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mark-strong);
+  box-shadow: 0 0 0 3px var(--mark);
+}
+
+.footer {
+  padding: 68px 0 28px;
+  overflow: hidden;
+}
+
+.footer-wordmark {
+  margin-top: 32px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(54px, 12.6vw, 148px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0.92;
+  user-select: none;
+}
+
+[data-theme='dark'] .footer-wordmark {
+  color: var(--ink);
+  opacity: 0.95;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding: 58px 0 48px;
+  }
+
+  .hero-ghost-ring {
+    width: 320px;
+    height: 320px;
+    right: -110px;
+    top: -80px;
+  }
+
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-wide .showcase-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .showcase-wide .showcase-metric-block {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: none;
+    border-top: 1px dashed var(--rule);
   }
 }
