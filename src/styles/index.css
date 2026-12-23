@@ -16,29 +16,29 @@
 }
 
 :root {
-  /* Dark-only theme — landonorris.com matte carbon + electric acid lime */
-  --bg: #111112;
-  --surface: #171719;
-  --surface-alt: #1f1f22;
-  --ink: #f2f3ee;
-  --ink-soft: #c7c9c2;
-  --muted: #8e918a;
-  --rule: #2b2b2f;
-  --rule-strong: #f2f3ee;
-  --accent: #d2ff00;
-  --accent-soft: rgba(210, 255, 0, 0.14);
+  /* Dark-only theme — exact landonorris.com olive-charcoal + two-tier lime palette */
+  --bg: #282c20;
+  --surface: #2f3426;
+  --surface-alt: #383e2e;
+  --ink: #dde1d2;
+  --ink-soft: #c0c5b4;
+  --muted: #939887;
+  --rule: #434a38;
+  --rule-strong: #dde1d2;
+  --accent: #b2c73a;
+  --accent-soft: rgba(178, 199, 58, 0.16);
   --mark: #d2ff00;
   --mark-strong: #d2ff00;
-  --mark-glow: #e8ff6e;
+  --mark-glow: #e2ff5c;
   --verified-bg: rgba(210, 255, 0, 0.14);
   --verified-ink: #d2ff00;
-  --stated-bg: rgba(242, 243, 238, 0.1);
-  --stated-ink: #e5e7e0;
-  --caveat-bg: rgba(255, 196, 61, 0.12);
+  --stated-bg: rgba(221, 225, 210, 0.11);
+  --stated-ink: #dde1d2;
+  --caveat-bg: rgba(255, 209, 102, 0.13);
   --caveat-ink: #ffd166;
-  --shadow-drawer: -18px 0 60px rgba(0, 0, 0, 0.72);
-  --backdrop: rgba(8, 8, 9, 0.78);
-  --header-bg: rgba(17, 17, 18, 0.88);
+  --shadow-drawer: -18px 0 60px rgba(14, 16, 11, 0.65);
+  --backdrop: rgba(22, 25, 18, 0.78);
+  --header-bg: rgba(40, 44, 32, 0.88);
   --font-serif: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -2464,8 +2464,8 @@ html.lenis body {
 }
 
 [data-theme='dark'] .topo-svg {
-  stroke: var(--rule);
-  opacity: 0.55;
+  stroke: #b2c73a;
+  opacity: 0.22;
 }
 
 .hero-ghost-ring {
@@ -2497,12 +2497,12 @@ html.lenis body {
 
 [data-theme='dark'] .marquee-band {
   background: #d2ff00;
-  color: #111112;
+  color: #282c20;
   border-color: #d2ff00;
 }
 
 [data-theme='dark'] .marquee-dot {
-  background: #111112;
+  background: #282c20;
 }
 
 [data-theme='dark'] .pipeline-tab-bg {
@@ -2793,8 +2793,8 @@ html.lenis body {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: #111112;
-  color: #f2f3ee;
+  background: #282c20;
+  color: #dde1d2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3016,8 +3016,8 @@ html.lenis body {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: #111112;
-  color: #f2f3ee;
+  background: #282c20;
+  color: #dde1d2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3440,10 +3440,144 @@ html.lenis body {
 
 .filter-pill,
 .filter-pill-bg,
-.menu-pill,
 .ln-menu-close,
 .toast {
   border-radius: 999px;
+}
+
+/* Match screenshot top-right solid lime CTA + crisp cream square MENU */
+.cmd-trigger {
+  background: #d2ff00;
+  border-color: #d2ff00;
+  color: #282c20;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.cmd-trigger:hover {
+  background: #e2ff5c;
+  border-color: #e2ff5c;
+  color: #282c20;
+}
+
+.cmd-trigger kbd {
+  background: rgba(40, 44, 32, 0.14);
+  border-color: rgba(40, 44, 32, 0.25);
+  color: #282c20;
+}
+
+.menu-pill {
+  background: #f4f4ed;
+  border-color: #f4f4ed;
+  color: #282c20;
+  border-radius: 6px;
+}
+
+.menu-pill:hover {
+  background: #d2ff00;
+  border-color: #d2ff00;
+  color: #282c20;
+}
+
+/* Match screenshot centered uppercase manifesto band */
+.manifesto-band {
+  width: 100%;
+  padding: 96px 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.manifesto-inner {
+  text-align: center;
+}
+
+.manifesto-kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.manifesto-heading {
+  margin: 0 auto;
+  max-width: 1120px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(32px, 6.2vw, 76px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #dde1d2;
+}
+
+.manifesto-line {
+  display: block;
+}
+
+.manifesto-accent {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+  color: #b2c73a;
+}
+
+/* Two-tier muted lime hierarchy on hero & lime CTA band */
+[data-theme='dark'] .hero-subtitle .editorial-italic {
+  color: #b2c73a;
+}
+
+.lime-cta-band {
+  background: #d2ff00;
+  color: #282c20;
+  border-color: #282c20;
+}
+
+.lime-cta-title,
+.lime-cta-title .editorial-italic {
+  color: #282c20;
+}
+
+.btn-carbon {
+  background: #282c20;
+  color: #f4f4ed;
+  border-color: #282c20;
+}
+
+.btn-carbon:hover {
+  background: #1d2017;
+}
+
+.btn-carbon-ghost {
+  color: #282c20;
+  border-color: #282c20;
+}
+
+.btn-carbon-ghost:hover {
+  background: #282c20;
+  color: #d2ff00;
+}
+
+.ln-menu-item {
+  border-bottom-color: #3a4030;
+}
+
+.ln-menu-close {
+  background: #2f3426;
+  border-color: #434a38;
+  color: #dde1d2;
+}
+
+[data-theme='dark'] .toast {
+  background: #d2ff00;
+  color: #282c20;
+}
+
+@media (max-width: 860px) {
+  .manifesto-band {
+    padding: 64px 0;
+  }
 }
 
 [cmdk-item] {
