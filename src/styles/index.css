@@ -2586,8 +2586,8 @@ html.lenis body {
   position: absolute;
   top: 0;
   right: 0;
-  width: 31px;
-  height: 31px;
+  width: 23px;
+  height: 23px;
   background: linear-gradient(225deg, var(--rule) 50%, transparent 50%);
   pointer-events: none;
   z-index: 2;
@@ -3306,4 +3306,166 @@ html.lenis body {
   .ln-cursor-layer {
     display: none;
   }
+}
+
+/* ══════════════════════════════════════════════════════════
+   v8 — Sharp Chamfered Geometry (landonorris.com consistency)
+   Eliminates rounded-bubble cards and curved left-border ears;
+   applies sharp 0px edges + diagonal corner cuts site-wide.
+   ══════════════════════════════════════════════════════════ */
+
+/* Primary highlight badge — crisp angular tag */
+.mark {
+  border-radius: 2px;
+}
+
+/* ── Major chamfered panels (matches .showcase-card) ─────── */
+.hero-receipt,
+.exp-card,
+.pipeline-shell,
+.chart-card,
+.edu-card,
+.cmdk-shell {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  position: relative;
+}
+
+.hero-receipt::before,
+.exp-card::before,
+.pipeline-shell::before,
+.chart-card::before,
+.edu-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 21px;
+  height: 21px;
+  background: linear-gradient(225deg, var(--rule) 50%, transparent 50%);
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.18s ease;
+}
+
+.hero-receipt:hover::before,
+.exp-card:hover::before,
+.pipeline-shell:hover::before,
+.chart-card:hover::before,
+.edu-card:hover::before {
+  background: linear-gradient(225deg, var(--mark-strong) 50%, transparent 50%);
+}
+
+/* Straight razor-sharp electric-lime accent rail (no curved ears!) */
+.hero-receipt {
+  border-left: 3px solid var(--mark-strong);
+  box-shadow: none;
+}
+
+/* ── Archive cards — matching smaller 16px chamfer ───────── */
+.archive-card {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  position: relative;
+}
+
+.archive-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 17px;
+  height: 17px;
+  background: linear-gradient(225deg, var(--rule) 50%, transparent 50%);
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.18s ease;
+}
+
+.archive-card:hover::before {
+  background: linear-gradient(225deg, var(--mark-strong) 50%, transparent 50%);
+}
+
+/* ── Inset cards & callout boxes — crisp 0px industrial ──── */
+.arch-widget,
+.arch-node,
+.arch-stat,
+.pipeline-stage-stat-card,
+.pipeline-why,
+.drawer-hero-metric,
+.receipt-item,
+.caveat-box,
+.familiar-box,
+.gain-row,
+.drawer-nav-btn,
+.contact-link,
+.pipeline-funnel-track,
+.pipeline-funnel-fill,
+.bar-track,
+.bar-fill {
+  border-radius: 0;
+}
+
+/* ── Small structural tags & metrics — crisp 2px edges ───── */
+.tag,
+.skill-chip,
+.exp-point-metric,
+.status-tag,
+.bar-item,
+.cmdk-esc,
+.inline-kbd,
+.cmd-trigger kbd,
+.receipt-switcher,
+.receipt-tab,
+.receipt-tab-bg,
+.seg-control,
+.seg-btn,
+.seg-bg,
+.pipeline-tabs,
+.pipeline-tab,
+.pipeline-tab-bg,
+.mini-tab,
+.mini-tab-bg {
+  border-radius: 2px;
+}
+
+/* ── Interactive buttons & pills — keep smooth rounded feel ─ */
+.btn,
+.btn-carbon,
+.btn-carbon-ghost,
+.icon-btn,
+.cmd-trigger {
+  border-radius: 8px;
+}
+
+.filter-pill,
+.filter-pill-bg,
+.menu-pill,
+.ln-menu-close,
+.toast {
+  border-radius: 999px;
+}
+
+[cmdk-item] {
+  border-radius: 4px;
+}
+
+/* Crisp lime border on active hero receipt tab */
+.receipt-tab-bg {
+  border-color: var(--mark-strong);
+  box-shadow: none;
+}
+
+/* Sharp subtle lift on hover without corner rounding glitches */
+.filter-pill {
+  padding: 6px 14px;
+}
+
+.hero-receipt::after,
+.exp-card::after,
+.pipeline-shell::after,
+.chart-card::after,
+.edu-card::after,
+.archive-card::after {
+  border-radius: 0;
 }
