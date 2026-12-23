@@ -6,11 +6,8 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
-  Copy,
   Github,
   Linkedin,
-  Mail,
-  Phone,
 } from 'lucide-react';
 import {
   ARCHIVE_PROJECTS,
@@ -730,133 +727,112 @@ export default function App() {
           </section>
         </main>
 
-        {/* Full-bleed inverted acid-lime CTA banner (landonorris signature finish) */}
-        <section className="lime-cta-band">
-          <div className="container lime-cta-inner">
-            <div>
-              <span className="lime-cta-kicker mono">NEXT STEP · 2027</span>
-              <h2 className="lime-cta-title">
-                LET&rsquo;S BUILD <em className="editorial-italic">something real.</em>
-              </h2>
-            </div>
-            <div className="lime-cta-actions">
-              <Magnetic>
-                <button
-                  type="button"
-                  className="btn-carbon"
-                  data-cursor="COPY"
-                  onClick={() => handleCopy(PROFILE.email, 'Email copied to clipboard')}
-                >
-                  <Mail size={15} />
-                  {PROFILE.email}
-                </button>
-              </Magnetic>
-              <Magnetic strength={0.18}>
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-carbon-ghost"
-                  data-cursor="VIEW"
-                >
-                  <Github size={15} />
-                  GitHub
-                  <ArrowUpRight size={14} />
-                </a>
-              </Magnetic>
-            </div>
+        {/* Full-bleed Lando-style lime-framed footer canvas */}
+        <footer id="contact" className="ln-footer-frame">
+          {/* Top lime edge with curved center notch */}
+          <div className="ln-footer-top-bar" aria-hidden="true">
+            <svg viewBox="0 0 1440 36" preserveAspectRatio="none" className="ln-footer-notch">
+              <path
+                d="M0 0 H1440 V12 H860 C820 12, 810 36, 770 36 H670 C630 36, 620 12, 580 12 H0 Z"
+                fill="#d2ff00"
+              />
+            </svg>
           </div>
-        </section>
 
-        {/* Footer / Contact */}
-        <footer id="contact" className="footer">
-          <div className="container">
-            <div className="footer-grid">
-              <div>
-                <span className="section-kicker">Get in touch</span>
-                <h2 className="footer-heading">
-                  Building retrieval, agents, or ML systems? Let&rsquo;s talk.
-                </h2>
-                <p className="section-desc">
-                  {PROFILE.targeting}. Happy to open any public repository and walk through how
-                  the numbers were measured.
-                </p>
-              </div>
+          <div className="ln-footer-canvas">
+            <div className="ln-footer-topo" aria-hidden="true" />
 
-              <div className="contact-links">
-                <button
-                  type="button"
-                  className="contact-link"
-                  onClick={() => handleCopy(PROFILE.email, 'Email copied to clipboard')}
-                  style={{ width: '100%' }}
-                >
-                  <span className="contact-link-left">
-                    <Mail size={16} />
-                    <span>Email</span>
-                  </span>
-                  <span
-                    className="contact-link-right"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-                  >
-                    {PROFILE.email}
-                    <Copy size={12} />
-                  </span>
-                </button>
-
-                <a
-                  href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="contact-link"
-                >
-                  <span className="contact-link-left">
-                    <Phone size={16} />
-                    <span>Phone</span>
-                  </span>
-                  <span className="contact-link-right">{PROFILE.phone}</span>
-                </a>
-
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-link"
-                >
-                  <span className="contact-link-left">
-                    <Github size={16} />
-                    <span>GitHub</span>
-                  </span>
-                  <span className="contact-link-right">@OmTilwar</span>
-                </a>
-
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-link"
-                >
-                  <span className="contact-link-left">
-                    <Linkedin size={16} />
-                    <span>LinkedIn</span>
-                  </span>
-                  <span className="contact-link-right">/in/omtilwar</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="footer-bottom">
-              <LiveClock />
-              <span>
-                Press <kbd className="inline-kbd">⌘K</kbd> anywhere to jump · Every number links
-                to its receipt.
-              </span>
-            </div>
-
-            <div className="footer-signature-wrap">
+            {/* Top centered signature + bold statement */}
+            <div className="ln-footer-hero">
               <OmSignature
-                className="footer-signature"
+                className="ln-footer-sig"
                 animateDraw
                 strokeWidth={9.5}
               />
+              <h2 className="ln-footer-statement">
+                <span>ALWAYS </span>
+                <em className="ln-footer-accent">BUILDING</em>
+                <br />
+                <span>WITH </span>
+                <em className="ln-footer-accent">RECEIPTS.</em>
+              </h2>
             </div>
+
+            {/* 3-column wide layout: PAGES | CENTERPIECE | FOLLOW ON */}
+            <div className="ln-footer-cols container">
+              <div className="ln-footer-col">
+                <span className="ln-footer-col-kicker mono">PAGES</span>
+                <a href="#top" className="ln-footer-big-link">HOME</a>
+                <a href="#experience" className="ln-footer-big-link">EXPERIENCE</a>
+                <a href="#pipeline" className="ln-footer-big-link">PIPELINE</a>
+                <a href="#work" className="ln-footer-big-link">WORK</a>
+                <a href="#benchmarks" className="ln-footer-big-link">BENCHMARKS</a>
+                <a href="#skills" className="ln-footer-big-link">TOOLKIT</a>
+              </div>
+
+              <div className="ln-footer-center">
+                <svg
+                  className="ln-footer-emblem"
+                  viewBox="36 36 184 184"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M 128 40 V 82 A 46 46 0 1 0 174 128 H 216 A 88 88 0 1 1 128 40 Z"
+                  />
+                  <rect fill="#d2ff00" x="166" y="40" width="50" height="50" rx="7" />
+                </svg>
+
+                <Magnetic>
+                  <button
+                    type="button"
+                    className="ln-footer-cta"
+                    data-cursor="COPY"
+                    onClick={() => handleCopy(PROFILE.email, 'Email copied to clipboard')}
+                  >
+                    <span>GET IN TOUCH</span>
+                    <ArrowUpRight size={15} />
+                  </button>
+                </Magnetic>
+                <span className="ln-footer-email mono">{PROFILE.email}</span>
+              </div>
+
+              <div className="ln-footer-col ln-footer-col-right">
+                <span className="ln-footer-col-kicker mono">FOLLOW ON</span>
+                <a href={PROFILE.github} target="_blank" rel="noreferrer" className="ln-footer-big-link">
+                  GITHUB
+                </a>
+                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="ln-footer-big-link">
+                  LINKEDIN
+                </a>
+                <a href={PROFILE.ieee} target="_blank" rel="noreferrer" className="ln-footer-big-link">
+                  IEEE XPLORE
+                </a>
+                <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="ln-footer-big-link">
+                  {PROFILE.phone}
+                </a>
+              </div>
+            </div>
+
+            {/* Subtle stack wordmark strip echoing Lando's partner row */}
+            <div className="ln-footer-stack-strip container mono" aria-label="Core stack">
+              <span>PYTORCH</span>
+              <span>LANGGRAPH</span>
+              <span>LIGHTGBM</span>
+              <span>FASTAPI</span>
+              <span>TYPESCRIPT</span>
+              <span>DEEPGRAM</span>
+              <span>POSTGRESQL</span>
+              <span>DOCKER</span>
+              <span>AWS</span>
+              <span>ROS2</span>
+            </div>
+          </div>
+
+          {/* Slanted electric-lime bottom bar */}
+          <div className="ln-footer-bottom-bar mono">
+            <span>© 2026 {PROFILE.name} · IIIT Nagpur</span>
+            <LiveClock />
           </div>
         </footer>
 
