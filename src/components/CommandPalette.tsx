@@ -8,9 +8,7 @@ import {
   FileCode2,
   Github,
   Linkedin,
-  Moon,
   Search,
-  Sun,
 } from 'lucide-react';
 import {
   ARCHIVE_PROJECTS,
@@ -22,8 +20,6 @@ import {
 interface CommandPaletteProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
   onSelectProject: (project: Project) => void;
   onCopy: (text: string, label: string) => void;
 }
@@ -41,8 +37,6 @@ const SECTIONS = [
 export function CommandPalette({
   open,
   onOpenChange,
-  theme,
-  onToggleTheme,
   onSelectProject,
   onCopy,
 }: CommandPaletteProps) {
@@ -105,15 +99,6 @@ export function CommandPalette({
                 <Command.Empty className="cmdk-empty">No matching items found.</Command.Empty>
 
                 <Command.Group heading="Quick actions">
-                  <Command.Item
-                    onSelect={() => {
-                      onToggleTheme();
-                      onOpenChange(false);
-                    }}
-                  >
-                    {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-                    <span>Switch to {theme === 'dark' ? 'light' : 'dark'} theme</span>
-                  </Command.Item>
                   <Command.Item
                     onSelect={() => {
                       onCopy(PROFILE.email, 'Email copied');

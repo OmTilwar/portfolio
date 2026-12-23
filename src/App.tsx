@@ -51,10 +51,6 @@ const CATEGORIES: ProjectCategory[] = [
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const attr = document.documentElement.getAttribute('data-theme');
-    return attr === 'light' ? 'light' : 'dark';
-  });
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [heroReceiptIdx, setHeroReceiptIdx] = useState(0);
@@ -68,15 +64,6 @@ export default function App() {
     () => [...FEATURED_PROJECTS, ...ARCHIVE_PROJECTS],
     []
   );
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('om-ln-theme', theme);
-    } catch {
-      // ignore storage restrictions
-    }
-  }, [theme]);
 
   // Lenis smooth momentum scrolling (like landonorris.com), respecting reduced motion
   useEffect(() => {
@@ -200,8 +187,6 @@ export default function App() {
 
       <div id="top">
         <Header
-          theme={theme}
-          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
           onOpenCommand={() => setCommandOpen(true)}
           onOpenMenu={() => setMenuOpen(true)}
         />
@@ -862,8 +847,6 @@ export default function App() {
         <CommandPalette
           open={commandOpen}
           onOpenChange={setCommandOpen}
-          theme={theme}
-          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
           onSelectProject={setSelectedProject}
           onCopy={handleCopy}
         />

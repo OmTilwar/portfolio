@@ -16,36 +16,7 @@
 }
 
 :root {
-  /* Light theme — Bone off-white + carbon ink + electric lime accent */
-  --bg: #f3f4ef;
-  --surface: #ffffff;
-  --surface-alt: #e8eae2;
-  --ink: #111112;
-  --ink-soft: #2e3034;
-  --muted: #5b5e63;
-  --rule: #d3d6cc;
-  --rule-strong: #111112;
-  --accent: #111112;
-  --accent-soft: rgba(210, 255, 0, 0.25);
-  --mark: #d2ff00;
-  --mark-strong: #d2ff00;
-  --mark-glow: #e4ff5c;
-  --verified-bg: rgba(16, 138, 72, 0.12);
-  --verified-ink: #0c6b37;
-  --stated-bg: rgba(17, 17, 18, 0.08);
-  --stated-ink: #111112;
-  --caveat-bg: rgba(190, 118, 0, 0.1);
-  --caveat-ink: #8a5200;
-  --shadow-drawer: -14px 0 44px rgba(17, 17, 18, 0.16);
-  --backdrop: rgba(17, 17, 18, 0.48);
-  --header-bg: rgba(243, 244, 239, 0.9);
-  --font-serif: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-[data-theme='dark'] {
-  /* Dark theme (default) — landonorris.com matte carbon + electric acid lime */
+  /* Dark-only theme — landonorris.com matte carbon + electric acid lime */
   --bg: #111112;
   --surface: #171719;
   --surface-alt: #1f1f22;
@@ -68,6 +39,9 @@
   --shadow-drawer: -18px 0 60px rgba(0, 0, 0, 0.72);
   --backdrop: rgba(8, 8, 9, 0.78);
   --header-bg: rgba(17, 17, 18, 0.88);
+  --font-serif: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *,
@@ -3206,12 +3180,6 @@ html.lenis body {
   text-transform: none;
   letter-spacing: -0.015em;
   color: #d2ff00;
-}
-
-[data-theme='light'] .kinetic-italic {
-  color: #111112;
-  background: #d2ff00;
-  padding: 0 12px;
 }
 
 .kinetic-row-outline {

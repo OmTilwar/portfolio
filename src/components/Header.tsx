@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, Moon, Search, Sun } from 'lucide-react';
+import { Menu, Search } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 interface HeaderProps {
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
   onOpenCommand: () => void;
   onOpenMenu: () => void;
 }
@@ -19,7 +17,7 @@ const NAV_ITEMS = [
   { href: '#skills', label: 'Skills' },
 ];
 
-export function Header({ theme, onToggleTheme, onOpenCommand, onOpenMenu }: HeaderProps) {
+export function Header({ onOpenCommand, onOpenMenu }: HeaderProps) {
   const [activeId, setActiveId] = useState<string>('');
   const { scrollYProgress } = useScroll();
   const progressScale = useSpring(scrollYProgress, {
@@ -110,16 +108,6 @@ export function Header({ theme, onToggleTheme, onOpenCommand, onOpenMenu }: Head
             <Search size={13} />
             <span className="cmd-trigger-text">Jump…</span>
             <kbd>⌘K</kbd>
-          </button>
-
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
           <button
