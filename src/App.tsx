@@ -49,7 +49,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const attr = document.documentElement.getAttribute('data-theme');
-    return attr === 'dark' ? 'dark' : 'light';
+    return attr === 'light' ? 'light' : 'dark';
   });
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -65,7 +65,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('om-theme', theme);
+      localStorage.setItem('om-ln-theme', theme);
     } catch {
       // ignore storage restrictions
     }

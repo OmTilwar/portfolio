@@ -16,58 +16,58 @@
 }
 
 :root {
-  /* Light theme ("the receipts" — warm archival paper + yellow highlighter mark) */
-  --bg: #faf9f5;
+  /* Light theme — Bone off-white + carbon ink + electric lime accent */
+  --bg: #f3f4ef;
   --surface: #ffffff;
-  --surface-alt: #f3f1eb;
-  --ink: #1b1f2a;
-  --ink-soft: #374050;
-  --muted: #5b6270;
-  --rule: #d9d6cd;
-  --rule-strong: #1b1f2a;
-  --accent: #004990;
-  --accent-soft: rgba(0, 73, 144, 0.08);
-  --mark: #ffe066;
-  --mark-strong: #ffd43b;
-  --mark-glow: #ffd43b;
-  --verified-bg: rgba(20, 122, 68, 0.1);
-  --verified-ink: #0f6838;
-  --stated-bg: rgba(0, 73, 144, 0.09);
-  --stated-ink: #004990;
-  --caveat-bg: rgba(180, 105, 14, 0.08);
-  --caveat-ink: #8a4f0a;
-  --shadow-drawer: -12px 0 40px rgba(27, 31, 42, 0.14);
-  --backdrop: rgba(15, 18, 24, 0.42);
-  --header-bg: rgba(250, 249, 245, 0.88);
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --surface-alt: #e8eae2;
+  --ink: #111112;
+  --ink-soft: #2e3034;
+  --muted: #5b5e63;
+  --rule: #d3d6cc;
+  --rule-strong: #111112;
+  --accent: #111112;
+  --accent-soft: rgba(210, 255, 0, 0.25);
+  --mark: #d2ff00;
+  --mark-strong: #d2ff00;
+  --mark-glow: #e4ff5c;
+  --verified-bg: rgba(16, 138, 72, 0.12);
+  --verified-ink: #0c6b37;
+  --stated-bg: rgba(17, 17, 18, 0.08);
+  --stated-ink: #111112;
+  --caveat-bg: rgba(190, 118, 0, 0.1);
+  --caveat-ink: #8a5200;
+  --shadow-drawer: -14px 0 44px rgba(17, 17, 18, 0.16);
+  --backdrop: rgba(17, 17, 18, 0.48);
+  --header-bg: rgba(243, 244, 239, 0.9);
+  --font-serif: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 [data-theme='dark'] {
-  /* Dark theme — Claude Code terminal CLI charcoal + coral terracotta */
-  --bg: #141413;
-  --surface: #1c1c1a;
-  --surface-alt: #252421;
-  --ink: #f3f1ec;
-  --ink-soft: #cfcbc2;
-  --muted: #98938a;
-  --rule: #33322e;
-  --rule-strong: #e8e4dc;
-  --accent: #d97757;
-  --accent-soft: rgba(217, 119, 87, 0.14);
-  --mark: rgba(217, 119, 87, 0.22);
-  --mark-strong: #d97757;
-  --mark-glow: #eba084;
-  --verified-bg: rgba(114, 184, 140, 0.14);
-  --verified-ink: #72b88c;
-  --stated-bg: rgba(138, 180, 201, 0.14);
-  --stated-ink: #8ab4c9;
-  --caveat-bg: rgba(229, 181, 103, 0.12);
-  --caveat-ink: #e5b567;
-  --shadow-drawer: -16px 0 56px rgba(0, 0, 0, 0.68);
-  --backdrop: rgba(8, 8, 7, 0.74);
-  --header-bg: rgba(20, 20, 19, 0.88);
+  /* Dark theme (default) — landonorris.com matte carbon + electric acid lime */
+  --bg: #111112;
+  --surface: #171719;
+  --surface-alt: #1f1f22;
+  --ink: #f2f3ee;
+  --ink-soft: #c7c9c2;
+  --muted: #8e918a;
+  --rule: #2b2b2f;
+  --rule-strong: #f2f3ee;
+  --accent: #d2ff00;
+  --accent-soft: rgba(210, 255, 0, 0.14);
+  --mark: #d2ff00;
+  --mark-strong: #d2ff00;
+  --mark-glow: #e8ff6e;
+  --verified-bg: rgba(210, 255, 0, 0.14);
+  --verified-ink: #d2ff00;
+  --stated-bg: rgba(242, 243, 238, 0.1);
+  --stated-ink: #e5e7e0;
+  --caveat-bg: rgba(255, 196, 61, 0.12);
+  --caveat-ink: #ffd166;
+  --shadow-drawer: -18px 0 60px rgba(0, 0, 0, 0.72);
+  --backdrop: rgba(8, 8, 9, 0.78);
+  --header-bg: rgba(17, 17, 18, 0.88);
 }
 
 *,
@@ -120,26 +120,62 @@ body::before {
 }
 
 [data-theme='dark'] .mark {
-  box-shadow: inset 0 -1.5px 0 rgba(217, 119, 87, 0.78);
+  color: #111112;
+  box-shadow: none;
+}
+
+[data-theme='dark'] .btn-primary {
+  background: var(--mark-strong);
+  border-color: var(--mark-strong);
+  color: #111112;
 }
 
 [data-theme='dark'] .btn-primary:hover {
-  background: var(--mark-strong);
+  background: var(--mark-glow);
+  border-color: var(--mark-glow);
+  color: #111112;
+}
+
+[data-theme='dark'] .filter-pill.active {
   border-color: var(--mark-strong);
-  color: #141413;
+  color: #111112;
+}
+
+[data-theme='dark'] .filter-pill-bg {
+  background: var(--mark-strong);
 }
 
 [data-theme='dark'] .mini-tab.active {
-  color: var(--ink);
+  color: #111112;
   border-color: var(--mark-strong);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .bar-fill.highlight {
+  border-right-color: var(--bg);
 }
 
 [data-theme='dark'] .caveat-box {
-  border-color: rgba(229, 181, 103, 0.26);
+  border-color: rgba(255, 209, 102, 0.28);
+}
+
+[data-theme='dark'] .gain-right .mark {
+  color: #111112;
+}
+
+[data-theme='dark'] .toast {
+  background: var(--mark-strong);
+  color: #111112;
+  font-weight: 600;
+}
+
+.marquee-item {
+  font-family: var(--font-mono);
+  font-weight: 600;
 }
 
 [data-theme='dark'] body::before {
-  opacity: 0.16;
+  opacity: 0.14;
 }
 
 .container {
@@ -159,6 +195,7 @@ body::before {
     var(--mark) 97.5%,
     transparent 99.5%
   );
+  color: #111112;
   padding: 0.04em 0.22em;
   border-radius: 3px;
   box-decoration-break: clone;
@@ -293,12 +330,13 @@ body::before {
 }
 
 .hero-title {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: clamp(44px, 6.2vw, 68px);
-  line-height: 1.03;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  font-size: clamp(50px, 7.6vw, 86px);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
 }
 
 .hero-subtitle {
@@ -355,9 +393,9 @@ body::before {
 }
 
 .btn-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--mark-strong);
+  border-color: var(--mark-strong);
+  color: #111112;
 }
 
 /* Hero flagship receipt card */
@@ -461,10 +499,10 @@ body::before {
 .section-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: clamp(28px, 3.6vw, 36px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: clamp(28px, 3.8vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .section-desc {
@@ -1510,13 +1548,13 @@ body::before {
    ══════════════════════════════════════════════════════════ */
 
 :root {
-  --spotlight: rgba(255, 224, 102, 0.18);
-  --spotlight-border: rgba(0, 73, 144, 0.12);
+  --spotlight: rgba(210, 255, 0, 0.14);
+  --spotlight-border: rgba(210, 255, 0, 0.25);
 }
 
 [data-theme='dark'] {
-  --spotlight: rgba(217, 119, 87, 0.09);
-  --spotlight-border: rgba(217, 119, 87, 0.2);
+  --spotlight: rgba(210, 255, 0, 0.09);
+  --spotlight-border: rgba(210, 255, 0, 0.24);
 }
 
 /* Subtle highlighter sweep entrance */
@@ -2481,9 +2519,35 @@ html.lenis body {
 }
 
 [data-theme='dark'] .marquee-band {
-  background: #0b0b0a;
-  color: var(--ink);
-  border-color: var(--rule);
+  background: #d2ff00;
+  color: #111112;
+  border-color: #d2ff00;
+}
+
+[data-theme='dark'] .marquee-dot {
+  background: #111112;
+}
+
+[data-theme='dark'] .pipeline-tab-bg {
+  border-color: var(--mark-strong);
+}
+
+[data-theme='dark'] .scroll-progress {
+  background: var(--mark-strong);
+}
+
+[data-theme='dark'] .pipeline-funnel-fill {
+  background: var(--mark-strong);
+}
+
+[data-theme='dark'] .hero-ghost-ring {
+  color: #f2f3ee;
+  opacity: 0.038;
+}
+
+[data-theme='dark'] .footer-wordmark {
+  color: var(--mark-strong);
+  opacity: 0.95;
 }
 
 .marquee-track {
@@ -2702,10 +2766,11 @@ html.lenis body {
 .footer-wordmark {
   margin-top: 32px;
   font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: clamp(54px, 12.6vw, 148px);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  font-size: clamp(54px, 13.4vw, 156px);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
   text-align: center;
   color: var(--ink);
   opacity: 0.92;
@@ -2713,8 +2778,8 @@ html.lenis body {
 }
 
 [data-theme='dark'] .footer-wordmark {
-  color: var(--ink);
-  opacity: 0.95;
+  color: var(--mark-strong);
+  opacity: 0.96;
 }
 
 @media (max-width: 860px) {
