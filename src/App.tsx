@@ -86,6 +86,11 @@ export default function App() {
       if (!anchor) return;
       const href = anchor.getAttribute('href');
       if (!href || href === '#') return;
+      if (href === '#top') {
+        e.preventDefault();
+        lenis.scrollTo(0);
+        return;
+      }
       const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
@@ -133,6 +138,15 @@ export default function App() {
   }, []);
 
   const scrollToSection = (href: string) => {
+    if (href === '#top') {
+      if (lenisRef.current) {
+        lenisRef.current.start();
+        lenisRef.current.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
     const target = document.querySelector(href) as HTMLElement | null;
     if (!target) return;
     if (lenisRef.current) {

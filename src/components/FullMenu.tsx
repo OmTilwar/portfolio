@@ -11,6 +11,7 @@ interface FullMenuProps {
 }
 
 const MENU_LINKS = [
+  { num: '00', href: '#top', label: 'Home' },
   { num: '01', href: '#experience', label: 'Experience' },
   { num: '02', href: '#pipeline', label: '10M Pipeline' },
   { num: '03', href: '#work', label: 'Selected Work' },

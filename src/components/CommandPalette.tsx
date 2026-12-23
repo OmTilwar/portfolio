@@ -25,6 +25,7 @@ interface CommandPaletteProps {
 }
 
 const SECTIONS = [
+  { id: '#top', label: 'Home — Hero & flagship receipts' },
   { id: '#experience', label: 'Experience — Design Stencil & IIIT Nagpur' },
   { id: '#pipeline', label: 'Interactive Pipeline — Amazon ER (10M scale)' },
   { id: '#work', label: 'Selected Work — Projects with receipts' },

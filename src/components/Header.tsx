@@ -9,6 +9,7 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
+  { href: '#top', label: 'Home' },
   { href: '#experience', label: 'Experience' },
   { href: '#pipeline', label: 'Pipeline' },
   { href: '#work', label: 'Work' },
@@ -18,7 +19,7 @@ const NAV_ITEMS = [
 ];
 
 export function Header({ onOpenCommand, onOpenMenu }: HeaderProps) {
-  const [activeId, setActiveId] = useState<string>('');
+  const [activeId, setActiveId] = useState<string>('#top');
   const { scrollYProgress } = useScroll();
   const progressScale = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -27,25 +28,33 @@ export function Header({ onOpenCommand, onOpenMenu }: HeaderProps) {
   });
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.querySelector(item.href)).filter(
-      Boolean
-    ) as Element[];
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(`#${visible[0].target.id}`);
+    let rafId = 0;
+    const updateActive = () => {
+      const marker = window.scrollY + 180;
+      let current = '#top';
+      for (const item of NAV_ITEMS) {
+        if (item.href === '#top') continue;
+        const el = document.querySelector(item.href) as HTMLElement | null;
+        if (el && el.getBoundingClientRect().top + window.scrollY <= marker) {
+          current = item.href;
         }
-      },
-      { rootMargin: '-22% 0px -60% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
+      setActiveId(current);
+    };
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
