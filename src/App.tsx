@@ -25,6 +25,7 @@ import {
   type ProjectCategory,
 } from './data/portfolio';
 import { Header } from './components/Header';
+import { LoaderScreen } from './components/LoaderScreen';
 import { TopoBackdrop } from './components/TopoBackdrop';
 import { KineticMarquee } from './components/KineticMarquee';
 import { Magnetic } from './components/Magnetic';
@@ -143,6 +144,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <LoaderScreen />
       <div id="top">
         <Header
           theme={theme}
